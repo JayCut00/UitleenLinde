@@ -1,20 +1,20 @@
 # Ruilkast Linde
 
-# Doel
+## Doel
 
-Dit is een laravel + vue project voor een volgsysteem van verhuurde goeden voor een buurthuis
+Dit is een laravel + vue project voor een volgsysteem van uitgeleende goederen voor een buurthuis
 
-# Over het project
+## Over het project
 
-Het buurthuis houdt de verhuur van materialen bij in een schriftje. Deze webapp zorgt voor een overzichtelijke inventaris en notities voor het verhuurproces
+Het buurthuis houdt de uitleen van materialen bij in een schriftje. Deze webapp zorgt voor een overzichtelijke inventaris en notities voor het uitleenproces
 
-# Techstack
+## Techstack
 
 - Laravel
 - Vue
 - Vue router
 
-# Architectuurkeuze
+## Architectuurkeuze
 
 Er is gekozen voor Laravel met Vue vanwege de ervaring die ik hiermee heb. Er is gekozen voor een SPA vanwege het gebrek aan kennis van Inertia, welke ik later wil leren.
 
@@ -26,9 +26,8 @@ Er is gekozen voor Laravel met Vue vanwege de ervaring die ik hiermee heb. Er is
 - Composer
 - Node.js >= 20
 - NPM
-- MySQL >= 8.0
+- SQlite >= 8.0
 - Git
-- Test >= 11
 
 ## 1. Kloon de repo
 
@@ -76,7 +75,7 @@ DB_PASSWORD=
 
 Database maken in MySQL voordat we verder gaan
 
-## 5. Databse migraties runnen
+## 5. Database migraties runnen
 
 ```bash
 php artisan migrate
@@ -90,6 +89,8 @@ npm run dev
 
 ## 7. Nieuwe Laravel server starten
 
+**Terminal 1 - Laravel**
+
 ```bash
 php artisan serve
 ```
@@ -97,16 +98,6 @@ php artisan serve
 De applicatie is nu werkend op:
 
 http://127.0.0.1:8000
-
-## 8. Development
-
-Tijdens het ontwikkelen, moet je beide van deze processen laten draaien:
-
-**Terminal 1 - Laravel**
-
-```bash
-php artisan serve
-```
 
 **Terminal 2 - Vite/vue**
 
