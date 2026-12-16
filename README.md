@@ -73,21 +73,13 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Database maken in MySQL voordat we verder gaan
-
 ## 5. Database migraties runnen
 
 ```bash
 php artisan migrate
 ```
 
-## 6. Frontend opzetten
-
-```bash
-npm run dev
-```
-
-## 7. Nieuwe Laravel server starten
+## 6. Nieuwe Laravel server starten
 
 **Terminal 1 - Laravel**
 
@@ -103,10 +95,4 @@ http://127.0.0.1:8000
 
 ```bash
 npm run dev
-```
-
-## 9. Testen
-
-```bash
-npm test
 ```
