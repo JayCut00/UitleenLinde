@@ -1,4 +1,4 @@
-# Ruilkast Linde
+# Uitleenkast Linde
 
 ## Doel
 
@@ -18,15 +18,15 @@ Het buurthuis houdt de uitleen van materialen bij in een schriftje. Deze webapp 
 
 Er is gekozen voor Laravel met Vue vanwege de ervaring die ik hiermee heb. Er is gekozen voor een SPA vanwege het gebrek aan kennis van Inertia, welke ik later wil leren.
 
-# Installatie
+## Installatie
 
 ## Vereisten
 
-- PHP >= 8.2
+- PHP >= 8.3
 - Composer
 - Node.js >= 20
 - NPM
-- SQlite >= 8.0
+- SQlite
 - Git
 
 ## 1. Kloon de repo
@@ -65,7 +65,7 @@ php artisan key:generate
 Database configuratie instellen in .env bestand
 
 ```env
-DB_CONNECTION=mysql
+DB_CONNECTION=SQLite
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=linde
