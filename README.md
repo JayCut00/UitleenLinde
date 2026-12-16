@@ -62,15 +62,10 @@ Nieuwe application key maken
 php artisan key:generate
 ```
 
-Database configuratie instellen in .env bestand
+Het project gebruikt SQLite. Dit staat al goed in .env.example, je hoeft dus niets aan te passen
 
 ```env
-DB_CONNECTION=SQLite
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=linde
-DB_USERNAME=root
-DB_PASSWORD=
+DB_CONNECTION=sqlite
 ```
 
 ## 5. Database migraties runnen
@@ -95,4 +90,18 @@ http://127.0.0.1:8000
 
 ```bash
 npm run dev
+```
+
+## 7. Testen
+
+Bouw eerst eenmalig de frontend, de tests laden namelijk ook de Vue pagina
+
+```bash
+npm run build
+```
+
+Tests runnen
+
+```bash
+php artisan test
 ```
