@@ -23,7 +23,7 @@ erDiagram
         string description "korte beschrijving"
         int loan_period_days "uitleentermijn in dagen"
         text safety_warning "leeg = geen waarschuwing"
-        string status "bijv. beschikbaar"
+        string status "in_orde, kapot of in_reparatie"
         timestamp created_at
         timestamp updated_at
     }
@@ -48,27 +48,30 @@ erDiagram
 - **Elk fysiek voorwerp is een eigen rij in `tools`.** De twee boormachines hebben dus elk een eigen stickernummer en zijn apart te volgen.
 - **Accessoires hebben geen stickernummer.** Ze horen bij het voorwerp waarmee ze worden uitgeleend.
 - **Het stickernummer is uniek, maar niet de primaire sleutel.** Een sticker kan zo vervangen worden zonder dat relaties breken.
+- **Het vervangen van een foto gebeurt op 1 plek.** Als Ria een foto vervangt, hoeft dat alleen in haar eigen omgeving. De productpagina update dan mee. Als Ria akkoord hiermee is, en de boormachines zijn identiek, houden we aan dat het om 'een' product gaat. Dan kan er op de pagina komen te staan "Beschikbaar: 2"
+- **Sorteren en typvariaties worden meegenomen** Bijvoorbeeld de boormachines horen bij elkaar omdat ze onder dezelfde categorie staan. Een spatie wordt rekening mee gehouden in de code, zodat deze automatisch verwijderd wordt in de query.
+- **Verandering van uitleentermijn** Als Ria er voor kiest om de uitlevertermijn te verkorten of verlengen, wordt er een prompt getoont die vraagt of ze dit ook toe wil passen op de andere boormachine.
 
 ## Inventaris
 
 De nummers lopen door in de volgorde van de categorieën.
 
-| Foto | Sticker | Categorie       | Voorwerp              | Accessoires                    | Korte beschrijving                                             | Uitleentermijn | Veiligheidswaarschuwing | Status |
-| ---- | ------- | --------------- | --------------------- | ------------------------------ | -------------------------------------------------------------- | -------------- | ----------------------- | ------ |
-|      | L-001   | Boren en zagen  | Boormachine           | Koffer met boortjes            | Boormachine deWalt in koffer met bijbehorende boortjes         |                |                         |        |
-|      | L-002   | Boren en zagen  | Boormachine           | Koffer met boortjes            | Boormachine Black & Decker in koffer met bijbehorende boortjes |                |                         |        |
-|      | L-003   | Boren en zagen  | Klopboormachine       | -                              | Klopboormachine Bosch                                          |                |                         |        |
-|      | L-004   | Boren en zagen  | Tegelzaag             | Reserve zaagblad               | Tegelzaag met diamantschijf                                    |                |                         |        |
-|      | L-005   | Boren en zagen  | Decoupeerzaag         | Zaagblaadjes (aantal onbekend) | Decoupeerzaag Bosch                                            |                |                         |        |
-|      | L-006   | Tuin            | Heggenschaar          | Beschermkap                    | Heggenschaar elektrisch                                        |                |                         |        |
-|      | L-007   | Tuin            | Elektrische maaier    | -                              | Elektrische maaier Bosch                                       |                |                         |        |
-|      | L-008   | Tuin            | Kruiwagen             | -                              | Kruiwagen Ford                                                 |                |                         |        |
-|      | L-009   | Tuin            | Bladblazer            | -                              | Bladblazer Stihl                                               |                |                         |        |
-|      | L-010   | Schoonmaken     | Hogedrukreiniger      | Lans, 3 opzetstukken           | Hogedrukreiniger Karcher                                       |                |                         |        |
-|      | L-011   | Schoonmaken     | Tapijtreiniger        | -                              | Tapijtreiniger blauw                                           |                |                         |        |
-|      | L-012   | Klussen in huis | Behangafstomer        | -                              | Behangafstomer deWalt                                          |                |                         |        |
-|      | L-013   | Klussen in huis | Kitpistool            | -                              | Kitpistool metaal rood                                         |                |                         |        |
-|      | L-014   | Klussen in huis | Waterpas              | -                              | Waterpas Ivena                                                 |                |                         |        |
-|      | L-015   | Klussen in huis | Set schroevendraaiers | -                              | 3x kruiskop, 4x platkop, Torx 5 tm 25                          |                |                         |        |
-|      | L-016   | Ladders         | 3-treden-trap         | -                              | Keukentrapje                                                   |                |                         |        |
-|      | L-017   | Ladders         | Ladder van 4 meter    | -                              | Ladder uitschuifbaar                                           |                |                         |        |
+| Foto | Sticker | Categorie       | Voorwerp              | Accessoires                    | Korte beschrijving                                          | Uitleentermijn | Veiligheidswaarschuwing                    | Status (in_orde, kapot, in_reparatie) |
+| ---- | ------- | --------------- | --------------------- | ------------------------------ | ----------------------------------------------------------- | -------------- | ------------------------------------------ | ------------------------------------- |
+|      | L-001   | Boren en zagen  | Boormachine           | Koffer met boortjes            | Boormachine Bosch blauw in koffer met bijbehorende boortjes | 7 dagen        | Draag een veiligheidsbril                  | in_orde                               |
+|      | L-002   | Boren en zagen  | Boormachine           | Koffer met boortjes            | Boormachine Bosch blauw in koffer met bijbehorende boortjes | 7 dagen        | Draag een veiligheidsbril                  | in_orde                               |
+|      | L-003   | Boren en zagen  | Klopboormachine       | -                              | Klopboormachine Bosch                                       | 7 dagen        | Draag gehoorbescherming en veiligheidsbril | in_orde                               |
+|      | L-004   | Boren en zagen  | Tegelzaag             | Reserve zaagblad               | Tegelzaag met diamantschijf                                 | 3 dagen        | Draag veiligheidsbril en stofmasker        | in_orde                               |
+|      | L-005   | Boren en zagen  | Decoupeerzaag         | Zaagblaadjes (aantal onbekend) | Decoupeerzaag Bosch                                         | 7 dagen        | Stekker eruit bij wisselen zaagblad        | in_orde                               |
+|      | L-006   | Tuin            | Heggenschaar          | Beschermkap                    | Heggenschaar elektrisch                                     | 7 dagen        | Houd snoer weg van de messen               | in_orde                               |
+|      | L-007   | Tuin            | Elektrische maaier    | -                              | Elektrische maaier Bosch                                    | 7 dagen        | Houd handen en voeten weg van het mes      | in_orde                               |
+|      | L-008   | Tuin            | Kruiwagen             | -                              | Kruiwagen Ford                                              | 7 dagen        | Niet overbeladen, til met rechte rug       | in_orde                               |
+|      | L-009   | Tuin            | Bladblazer            | -                              | Bladblazer Stihl                                            | 7 dagen        | Draag gehoorbescherming en veiligheidsbril | in_orde                               |
+|      | L-010   | Schoonmaken     | Hogedrukreiniger      | Lans, 3 opzetstukken           | Hogedrukreiniger Karcher                                    | 3 dagen        | Nooit op mensen of dieren richten          | in_orde                               |
+|      | L-011   | Schoonmaken     | Tapijtreiniger        | -                              | Tapijtreiniger blauw                                        | 7 dagen        | Stekker eruit bij vullen of legen          | in_orde                               |
+|      | L-012   | Klussen in huis | Behangafstomer        | -                              | Behangafstomer deWalt                                       | 7 dagen        | Pas op voor hete stoom                     | in_orde                               |
+|      | L-013   | Klussen in huis | Kitpistool            | -                              | Kitpistool metaal rood                                      | 7 dagen        | Zorg voor goede ventilatie                 | in_orde                               |
+|      | L-014   | Klussen in huis | Waterpas              | -                              | Waterpas Ivena                                              | 7 dagen        | Niet laten vallen, kan breken              | in_orde                               |
+|      | L-015   | Klussen in huis | Set schroevendraaiers | -                              | 3x kruiskop, 4x platkop, Torx 5 tm 25                       | 7 dagen        | Niet gebruiken onder spanning              | in_orde                               |
+|      | L-016   | Ladders         | 3-treden-trap         | -                              | Keukentrapje                                                | 7 dagen        | Alleen op vlakke ondergrond gebruiken      | in_orde                               |
+|      | L-017   | Ladders         | Ladder van 4 meter    | -                              | Ladder uitschuifbaar                                        | 7 dagen        | Controleer vergrendeling, zet stabiel neer | in_orde                               |
