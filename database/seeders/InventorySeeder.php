@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\ToolStatus;
 use App\Models\Category;
 use App\Models\Tool;
 use Illuminate\Database\Seeder;
@@ -26,7 +27,7 @@ class InventorySeeder extends Seeder
                     'description' => $description,
                     'loan_period_days' => $days,
                     'safety_warning' => $warning,
-                    'status' => 'in_orde',
+                    'status' => ToolStatus::InOrde,
                 ]);
 
                 if (! $tool->wasRecentlyCreated) {

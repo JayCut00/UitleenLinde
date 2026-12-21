@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ToolStatus;
 use App\Models\Accessory;
 use App\Models\Category;
 use App\Models\Tool;
@@ -36,12 +37,12 @@ class InventorySeederTest extends TestCase
     {
         $this->seed(InventorySeeder::class);
         $accessories = Accessory::count();
-        Tool::firstWhere('sticker_number', 'L-001')->update(['status' => 'kapot']);
+        Tool::firstWhere('sticker_number', 'L-001')->update(['status' => ToolStatus::Kapot]);
 
         $this->seed(InventorySeeder::class);
 
         $this->assertSame(17, Tool::count());
         $this->assertSame($accessories, Accessory::count());
-        $this->assertSame('kapot', Tool::firstWhere('sticker_number', 'L-001')->status);
+        $this->assertSame(ToolStatus::Kapot, Tool::firstWhere('sticker_number', 'L-001')->status);
     }
 }
