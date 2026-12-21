@@ -1,0 +1,102 @@
+<script setup>
+import { computed, onMounted, ref } from 'vue';
+import CatNav from '../Components/CatNav.vue';
+
+
+onMounted(async () => {
+    const response = await fetch('/api/tools')
+    tools.value = await response.json()
+})
+
+const tools = ref([])
+const selectedCategory = ref('')
+
+const categories = computed(() => {
+    return [...new Set(tools.value.map((tool) => tool.category.name))].sort()
+})
+
+const filteredTools = computed(() => selectedCategory.value
+        ? tools.value.filter((tool) => tool.category.name === selectedCategory.value)
+        : tools.value
+    )
+
+</script>
+<template>
+<CatNav v-model="selectedCategory" :categories="categories" />
+    <ul class="catalogus">
+        <li v-for="tool in filteredTools" :key="tool.id" class="catalogus__item">
+            <span class="catalogus__category">{{ tool.category.name }}</span>
+            <span class="catalogus__name">{{ tool.name }}</span>
+            <img v-if="tool.photo_path" class="catalogus__photo" :src="`/${tool.photo_path}`" :alt="tool.name" />
+            <span
+                class="catalogus__status"
+                :class="{ 'catalogus__status--unavailable': tool.status !== 'in_orde' }"
+            >
+                {{ tool.status === 'in_orde' ? 'Beschikbaar' : 'Niet beschikbaar' }}
+            </span>
+        </li>
+    </ul>
+</template>
+<style scoped>
+.catalogus__status {
+    color: #ffffff;
+    font-size: 18px;;
+    font-weight: 600;
+    border: 1px solid #466c43;
+    border-radius: 10px;
+    padding: 5px;
+    background: #466c43;
+}
+
+.catalogus__status--unavailable {
+    border-color: #a33a2c;
+    background: #a33a2c;
+}
+
+.catalogus {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    list-style: none;
+}
+
+.catalogus__item {
+    padding: 1rem;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    border: 1px solid #e9eee7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+}
+
+.catalogus__category {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #edf4e9;
+    color: #466c43;
+    font-size: 18px;;
+    font-weight: 600;
+    text-align: center;
+}
+
+.catalogus__name {
+    color: #223726;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .catalogus {
+        padding: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 0.75rem;
+    }
+}
+</style>

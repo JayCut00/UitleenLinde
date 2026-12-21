@@ -39,6 +39,32 @@ class InventorySeeder extends Seeder
                 }
             }
         }
+
+        $photos = [
+            'L-001' => 'boormachine.jpg',
+            'L-002' => 'boormachine.jpg',
+            'L-003' => 'klopboor.jpg',
+            'L-004' => 'tegelzaag.jpg',
+            'L-005' => 'decoupeerzaag.jpg',
+            'L-006' => 'heggenschaar.jpg',
+            'L-007' => 'elektrische_maaier.jpg',
+            'L-008' => 'kruiwagen.jpg',
+            'L-009' => 'bladblazer.jpg',
+            'L-010' => 'hogedruk_reiniger.jpg',
+            'L-011' => 'tapijtreiniger.jpg',
+            'L-012' => 'behangafstomer.jpg',
+            'L-013' => 'kitpistool.jpg',
+            'L-014' => 'waterpas.jpg',
+            'L-015' => 'schroevendraaier_set.jpg',
+            'L-016' => '3-treden-trap.jpg',
+            'L-017' => 'ladder.jpg',
+        ];
+
+        foreach ($photos as $sticker => $file) {
+            Tool::where('sticker_number', $sticker)
+                ->whereNull('photo_path')
+                ->update(['photo_path' => "product_photos/$file"]);
+        }
     }
 
     /**
