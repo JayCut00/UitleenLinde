@@ -98,7 +98,7 @@ const filteredTools = computed(() => selectedCategory.value
 }
 
 .catalogus__photo {
-    aspect-ratio: 4, 3;
+    aspect-ratio: 4 / 3;
 }
 
 @media (max-width: 480px) {
