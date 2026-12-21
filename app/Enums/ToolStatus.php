@@ -12,7 +12,8 @@ enum ToolStatus: string
     {
         return match ($this) {
             self::InOrde => 'Beschikbaar',
-            self::Kapot, self::InReparatie => 'In reparatie',
+            self::Kapot => 'Kapot',
+            self::InReparatie => 'In reparatie',
         };
     }
 }

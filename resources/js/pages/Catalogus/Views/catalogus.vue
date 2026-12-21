@@ -4,11 +4,25 @@ import CatNav from '../Components/CatNav.vue';
 
 
 onMounted(async () => {
-    const response = await fetch('/api/tools')
-    tools.value = await response.json()
-    loading.value = false;
+    try {
+        const response = await fetch('/api/tools', {
+            headers: { Accept: 'application/json' },
+        })
+
+        if (!response.ok) {
+            throw new Error(`Gereedschap ophalen mislukt (status ${response.status})`)
+        }
+
+        tools.value = await response.json()
+    } catch (e) {
+        console.error(e)
+        error.value = 'Het gereedschap kon niet worden geladen. Probeer het later opnieuw.'
+    } finally {
+        loading.value = false
+    }
 })
 const loading = ref(true);
+const error = ref('')
 
 const tools = ref([])
 const selectedCategory = ref('')
@@ -24,10 +38,10 @@ const filteredTools = computed(() => selectedCategory.value
 
 </script>
 <template>
-<div v-if="loading">
-    Loading tools...
-</div>
-<CatNav v-model="selectedCategory" :categories="categories" />
+<p v-if="loading" class="catalogus__message" role="status">Gereedschap wordt geladen...</p>
+<p v-else-if="error" class="catalogus__message catalogus__message--error" role="alert">{{ error }}</p>
+<template v-else>
+    <CatNav v-model="selectedCategory" :categories="categories" />
     <ul class="catalogus">
         <li v-for="tool in filteredTools" :key="tool.id" class="catalogus__item">
             <span class="catalogus__category">{{ tool.category.name }}</span>
@@ -42,7 +56,22 @@ const filteredTools = computed(() => selectedCategory.value
         </li>
     </ul>
 </template>
+</template>
 <style scoped>
+.catalogus__message {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    color: #223726;
+    font-size: 18px;
+    text-align: center;
+}
+
+.catalogus__message--error {
+    color: #a33a2c;
+    font-weight: 600;
+}
+
 .catalogus__status {
     color: #ffffff;
     font-size: 18px;;
@@ -98,7 +127,9 @@ const filteredTools = computed(() => selectedCategory.value
 }
 
 .catalogus__photo {
-    aspect-ratio: 4 / 3;
+       aspect-ratio: 4 / 3;
+       object-fit: cover;
+       width: 100%;
 }
 
 @media (max-width: 480px) {
