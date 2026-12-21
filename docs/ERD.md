@@ -48,7 +48,7 @@ erDiagram
 - **Elk fysiek voorwerp is een eigen rij in `tools`.** De twee boormachines hebben dus elk een eigen stickernummer en zijn apart te volgen.
 - **Accessoires hebben geen stickernummer.** Ze horen bij het voorwerp waarmee ze worden uitgeleend.
 - **Het stickernummer is uniek, maar niet de primaire sleutel.** Een sticker kan zo vervangen worden zonder dat relaties breken.
-- **Het vervangen van een foto gebeurt op 1 plek.** Als Ria een foto vervangt, hoeft dat alleen in haar eigen omgeving. De productpagina update dan mee. Als Ria akkoord hiermee is, en de boormachines zijn identiek, houden we aan dat het om 'een' product gaat. Dan kan er op de pagina komen te staan "Beschikbaar: 2"
+- **Het vervangen van een foto gebeurt op 1 plek.** Als Ria een foto vervangt, hoeft dat alleen in haar eigen omgeving. De productpagina update dan mee. Ria is akkoord met dat alle producten hun eigen kop en foto hebben.
 - **Sorteren en typvariaties worden meegenomen** Bijvoorbeeld de boormachines horen bij elkaar omdat ze onder dezelfde categorie staan. Een spatie wordt rekening mee gehouden in de code, zodat deze automatisch verwijderd wordt in de query.
 - **Verandering van uitleentermijn** Als Ria er voor kiest om de uitlevertermijn te verkorten of verlengen, wordt er een prompt getoont die vraagt of ze dit ook toe wil passen op de andere boormachine.
 
