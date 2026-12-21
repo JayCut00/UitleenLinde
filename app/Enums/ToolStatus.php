@@ -11,9 +11,9 @@ enum ToolStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::InOrde => 'in orde',
-            self::Kapot => 'kapot',
-            self::InReparatie => 'in reparatie',
+            self::InOrde => 'Beschikbaar',
+            self::Kapot => 'Kapot',
+            self::InReparatie => 'In reparatie',
         };
     }
 }

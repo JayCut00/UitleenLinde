@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 #[Fillable([
     'category_id',
@@ -20,6 +21,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Tool extends Model
 {
+    /**@var list<string> */
+    protected $appends = ['status_label'];
+
+    /**@return Attribute<string, never> */
+    protected function statusLabel(): Attribute
+    {
+        return Attribute::get(fn(): string => $this->status->label());
+    }
+
     /**
      * @return array<string, string>
      */

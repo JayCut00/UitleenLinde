@@ -1,7 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Home from './pages/Home.vue';
+import Catalogus from './pages/Catalogus/Views/catalogus.vue';
+import NotFound from './errors/NotFound.vue';
 
 export default createRouter({
     history: createWebHistory(),
-    routes: [{ path: '/', name: 'home', component: Home }],
+    routes: [
+        { path: '/', redirect: { name: 'catalogus' } },
+        { path: '/catalogus', name: 'catalogus', component: Catalogus },
+        { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },
+    ],
 });
