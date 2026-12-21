@@ -46,13 +46,13 @@ const filteredTools = computed(() => selectedCategory.value
         <li v-for="tool in filteredTools" :key="tool.id" class="catalogus__item">
             <span class="catalogus__category">{{ tool.category.name }}</span>
             <span class="catalogus__name">{{ tool.name }}</span>
-            <RouterLink
+            <div class="product_foto"><RouterLink
                 v-if="tool.photo_path"
                 :to="{ name: 'overview', params: { tool: tool.id } }"
                 class="catalogus__link"
             >
                 <img class="catalogus__photo" :src="`/${tool.photo_path}`" :alt="tool.name" />
-            </RouterLink>
+            </RouterLink></div>
             <span
                 class="catalogus__status"
                 :class="{ 'catalogus__status--unavailable': tool.status !== 'in_orde' }"
@@ -138,7 +138,7 @@ const filteredTools = computed(() => selectedCategory.value
 
 .catalogus__photo {
        aspect-ratio: 4 / 3;
-       object-fit: cover;
+       object-fit: scale-down;
        width: 100%;
 }
 
