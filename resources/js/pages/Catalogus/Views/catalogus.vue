@@ -6,7 +6,9 @@ import CatNav from '../Components/CatNav.vue';
 onMounted(async () => {
     const response = await fetch('/api/tools')
     tools.value = await response.json()
+    loading.value = false;
 })
+const loading = ref(true);
 
 const tools = ref([])
 const selectedCategory = ref('')
@@ -22,6 +24,9 @@ const filteredTools = computed(() => selectedCategory.value
 
 </script>
 <template>
+<div v-if="loading">
+    Loading tools...
+</div>
 <CatNav v-model="selectedCategory" :categories="categories" />
     <ul class="catalogus">
         <li v-for="tool in filteredTools" :key="tool.id" class="catalogus__item">
@@ -32,7 +37,7 @@ const filteredTools = computed(() => selectedCategory.value
                 class="catalogus__status"
                 :class="{ 'catalogus__status--unavailable': tool.status !== 'in_orde' }"
             >
-                {{ tool.status === 'in_orde' ? 'Beschikbaar' : 'Niet beschikbaar' }}
+                {{ tool.status_label }}
             </span>
         </li>
     </ul>
@@ -90,6 +95,10 @@ const filteredTools = computed(() => selectedCategory.value
     color: #223726;
     font-weight: 600;
     overflow-wrap: anywhere;
+}
+
+.catalogus__photo {
+    aspect-ratio: 4, 3;
 }
 
 @media (max-width: 480px) {

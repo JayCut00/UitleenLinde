@@ -9,7 +9,7 @@ const selected = defineModel({default: ''});
 </script>
 <template>
 
-<header>
+<header class="catnav">
     <nav class="navbar" aria-label="catalogusnavigatie">
         <select v-model="selected" class="navbar__select" aria-label="Categorie">
             <option value="">Alle categorieen</option>
@@ -22,15 +22,19 @@ const selected = defineModel({default: ''});
 
 </template>
 <style scoped>
+.catnav {
+    position: sticky;
+    top: 77px;
+    z-index: 90;
+    margin-top: 10px;
+}
+
 .navbar {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 10px;
     height: 50px;
-    position: sticky;
-    margin-top: 10px;
-    top: 0;
-    z-index: 100;
     background: #fff;
     box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
 }
