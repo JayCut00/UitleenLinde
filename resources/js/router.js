@@ -47,7 +47,7 @@ router.beforeEach(async (to) => {
     }
 
     if (guestOnly && loggedIn) {
-        return { name: 'beheer' };
+        return { name: 'beheer.overzicht' };
     }
 });
 

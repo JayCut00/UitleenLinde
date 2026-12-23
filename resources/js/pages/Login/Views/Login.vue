@@ -29,7 +29,7 @@ const handleSubmit = async () => {
     const redirect = route.query.redirect;
     const target = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
         ? redirect
-        : { name: 'beheer' };
+        : { name: 'beheer.overzicht' };
 
     router.push(target);
 };
