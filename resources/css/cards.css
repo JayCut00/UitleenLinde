@@ -1,0 +1,30 @@
+@layer components {
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        padding: 1rem;
+        margin-left: 10px;
+        margin-right: 0px;
+    }
+
+    .card {
+        padding: 1rem;
+        font-size: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        border: 1px solid #e9eee7;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+    }
+
+    @media (max-width: 700px) {
+        .card-grid {
+            grid-template-columns: minmax(0, 1fr);
+            margin-left: 0;
+        }
+    }
+}

@@ -39,8 +39,8 @@ onMounted(fetchTool);
     <RouterLink :to="{name: 'catalogus'}"><p class="returnButton">↩Terug naar overzicht</p></RouterLink>
     <p v-if="loading" role="status">Gereedschap wordt geladen...</p>
     <p v-else-if="error" role="alert">{{ error }}</p>
-    <div v-else class="panels">
-        <div class="details">
+    <div v-else class="card-grid">
+        <div class="card">
             <span
                 class="status"
                 :class="{ 'status--unavailable': tool.status !== 'in_orde' }"
@@ -51,7 +51,7 @@ onMounted(fetchTool);
                 <img v-if="tool.photo_path" :src="`/${tool.photo_path}`" :alt="tool.name" />
             </div>
         </div>
-        <div class="details">
+        <div class="card">
             <div class="product_details">
                 <h1 class="article_name">{{ tool.name }}</h1>
                 <p>Categorie: {{ tool.category.name }}</p>
@@ -63,7 +63,7 @@ onMounted(fetchTool);
                 </article>
             </div>
         </div>
-        <div class="details" v-if="tool.safety_warning">
+        <div class="card" v-if="tool.safety_warning">
             <p class="title">Veiligheidswaarschuwing</p><br>
             {{ tool.safety_warning }}</div>
     </div>
@@ -126,34 +126,5 @@ article {
 
 .product_photo {
     margin: auto;
-}
-
-.panels {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    padding: 1rem;
-    margin-left: 10px;
-    margin-right: 0px;
-}
-
-.details {
-    padding: 1rem;
-    font-size: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
-    border: 1px solid #e9eee7;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
-}
-
-@media (max-width: 700px) {
-    .panels {
-        grid-template-columns: minmax(0, 1fr);
-        margin-left: 0;
-    }
 }
 </style>
