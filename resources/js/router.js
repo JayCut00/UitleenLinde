@@ -1,10 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { isLoggedIn } from './auth';
+import { useMessages } from './composables/messages';
 import Catalogus from './pages/Catalogus/Views/Catalogus.vue';
 import Overview from './pages/Tool/Views/Overview.vue';
 import Login from './pages/Login/Views/Login.vue';
 import NotFound from './errors/NotFound.vue';
 import Beheer from './pages/Beheer/Views/Beheer.vue';
+import Add from './pages/Beheer/Views/Add.vue';
+import Edit from './pages/Beheer/Views/Edit.vue';
+import Overzicht from './pages/Beheer/Views/Overzicht.vue';
 
 const router = createRouter({
     history: createWebHistory(),
@@ -13,7 +17,18 @@ const router = createRouter({
         { path: '/catalogus', name: 'catalogus', component: Catalogus },
         { path: '/catalogus/:tool', name: 'overview', component: Overview },
         { path: '/login', name: 'login', component: Login, meta: { guest: true } },
-        { path: '/beheer', name: 'beheer', component: Beheer, meta: { auth: true } },
+        {
+            path: '/beheer',
+            name: 'beheer',
+            component: Beheer,
+            meta: { auth: true },
+            children: [
+                { path: 'add', name: 'add', component: Add },
+                { path: 'edit', name: 'edit', component: Edit },
+                { path: 'overzicht', name: 'overzicht', component: Overzicht
+                 }
+            ],
+        },
         { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },
     ],
 });
@@ -40,5 +55,9 @@ router.beforeEach(async (to) => {
         return { name: 'beheer' };
     }
 });
+
+// Meldingen horen bij de pagina waar ze ontstonden; bij een nieuwe pagina verdwijnen ze.
+const { clearAfterNavigation } = useMessages();
+router.afterEach(clearAfterNavigation);
 
 export default router;

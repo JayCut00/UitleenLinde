@@ -2,15 +2,21 @@
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { isLoggedIn, loggedIn, logout } from '../auth';
+import { useMessages } from '../composables/messages';
 
 const router = useRouter();
 
 // Bij het laden van de app één keer vragen of er iemand is ingelogd.
 onMounted(isLoggedIn);
 
+const { showError, showSuccess } = useMessages();
+
 async function handleLogout() {
 	if (await logout()) {
+		showSuccess('Je bent uitgelogd.', { persist: true });
 		router.push({ name: 'catalogus' });
+	} else {
+		showError('Uitloggen is niet gelukt. Probeer het opnieuw.');
 	}
 }
 </script>
@@ -26,6 +32,7 @@ async function handleLogout() {
 			<div class="navbar__links">
 				<RouterLink class="navbar__link" to="/catalogus">Catalogus</RouterLink>
 				<button v-if="loggedIn" type="button" class="navbar__link" @click="handleLogout">Uitloggen</button>
+                <RouterLink v-if="loggedIn" class="navbar__link" to="/beheer">Beheer</RouterLink>
 			</div>
 		</nav>
 		<div class="navbar__divider" aria-hidden="true"></div>

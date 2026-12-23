@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { login } from '../../../auth';
+import { useMessages } from '../../../composables/messages';
 
 const route = useRoute();
 const router = useRouter();
@@ -10,17 +11,21 @@ const form = ref({
     email: '',
     password: '',
 });
-const error = ref('');
+const { showError, showSuccess, clear } = useMessages();
 
 const handleSubmit = async () => {
-    error.value = '';
+    clear();
 
-    error.value = (await login(form.value.email, form.value.password)) ?? '';
+    const error = await login(form.value.email, form.value.password);
 
-    if (error.value) {
+    if (error) {
+        showError(error);
         form.value.password = '';
         return;
     }
+
+    // persist: de melding blijft staan op de pagina waar we nu heen gaan.
+    showSuccess('Je bent ingelogd.', { persist: true });
 
     const redirect = route.query.redirect;
     const target = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
@@ -54,17 +59,11 @@ const handleSubmit = async () => {
                 placeholder="••••••"
                 required
             />
-            <p v-if="error" class="error" role="alert">{{ error }}</p>
             <button class="input" type="submit">Log in</button>
         </form>
     </div>
 </template>
 <style scoped>
-.error {
-    color: #a33a2c;
-    font-weight: 600;
-}
-
 button:hover {
     background-color: #466c43;
     color: white;
