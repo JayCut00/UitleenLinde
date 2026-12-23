@@ -29,7 +29,7 @@ onMounted(async () => {
                 <td>{{ tool.sticker_number }}</td>
                 <td>{{ tool.name }}</td>
                 <td>{{ tool.description }}</td>
-                <td>{{ tool.loan_period }}</td>
+                <td>{{ tool.loan_period_days }}</td>
             </tr>
         </tbody>
     </table>
