@@ -26,7 +26,6 @@ onMounted(async () => {
     }
 })
 const loading = ref(true);
-// De foutmelding zelf staat in de banner; dit houdt alleen de lege catalogus verborgen.
 const error = ref(false)
 
 const tools = ref([])

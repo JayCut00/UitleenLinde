@@ -1,9 +1,5 @@
 import { ref } from 'vue';
 
-/**
- * Of er iemand is ingelogd, gedeeld door de hele app (bijvoorbeeld de navbar).
- * Wordt bijgewerkt door login(), logout() en isLoggedIn().
- */
 export const loggedIn = ref(false);
 
 export async function login(email, password) {
@@ -42,9 +38,6 @@ export async function login(email, password) {
     }
 }
 
-/**
- * Logt uit. Geeft true terug als het gelukt is.
- */
 export async function logout() {
     try {
         const response = await fetch('/api/logout', {
@@ -56,7 +49,6 @@ export async function logout() {
             },
         });
 
-        // 401: de sessie was al verlopen, dus de gebruiker is sowieso uitgelogd.
         if (!response.ok && response.status !== 401) {
             throw new Error(`Uitloggen mislukt (status ${response.status})`);
         }

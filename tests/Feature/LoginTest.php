@@ -16,7 +16,6 @@ class LoginTest extends TestCase
 
         $this->seed(VolunteerSeeder::class);
 
-        // Doet alsof het verzoek van de eigen Vue-app komt, zodat Sanctum de sessie gebruikt.
         $this->withHeader('Referer', 'http://localhost');
     }
 
@@ -72,7 +71,6 @@ class LoginTest extends TestCase
 
         $this->assertGuest('web');
 
-        // In een test onthoudt Laravel de gebruiker tussen verzoeken; een echte browser begint elk verzoek opnieuw.
         $this->app['auth']->forgetGuards();
         $this->getJson('/api/user')->assertUnauthorized();
     }

@@ -5,7 +5,6 @@ import { useMessages } from '../../../composables/messages';
 
 const { showSuccess } = useMessages();
 
-// Een nieuwe key maakt een nieuw, leeg formulier voor het volgende apparaat.
 const formKey = ref(0);
 
 function onSaved(tool) {

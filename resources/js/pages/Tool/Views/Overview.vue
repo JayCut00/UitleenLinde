@@ -9,7 +9,6 @@ const route = useRoute();
 
 const tool = ref(null);
 const loading = ref(true);
-// De foutmelding zelf staat in de banner; dit houdt alleen de lege pagina verborgen.
 const error = ref(false);
 
 async function fetchTool() {

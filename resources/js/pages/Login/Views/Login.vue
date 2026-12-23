@@ -24,7 +24,6 @@ const handleSubmit = async () => {
         return;
     }
 
-    // persist: de melding blijft staan op de pagina waar we nu heen gaan.
     showSuccess('Je bent ingelogd.', { persist: true });
 
     const redirect = route.query.redirect;
@@ -81,7 +80,6 @@ button:active {
 
 }
 
-/* Vult het scherm onder de navbar (77px, op mobiel 67px) en zet het paneel in het midden. */
 .login {
     min-height: calc(100dvh - 77px);
     display: grid;
