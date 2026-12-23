@@ -6,7 +6,6 @@ import { useMessages } from '../composables/messages';
 
 const router = useRouter();
 
-// Bij het laden van de app één keer vragen of er iemand is ingelogd.
 onMounted(isLoggedIn);
 
 const { showError, showSuccess } = useMessages();
@@ -32,7 +31,7 @@ async function handleLogout() {
 			<div class="navbar__links">
 				<RouterLink class="navbar__link" to="/catalogus">Catalogus</RouterLink>
 				<button v-if="loggedIn" type="button" class="navbar__link" @click="handleLogout">Uitloggen</button>
-                <RouterLink v-if="loggedIn" class="navbar__link" to="/beheer/overzicht">Beheer</RouterLink>
+                <RouterLink v-if="loggedIn" class="navbar__link" :to="{ name: 'beheer.overzicht' }">Beheer</RouterLink>
 			</div>
 		</nav>
 		<div class="navbar__divider" aria-hidden="true"></div>

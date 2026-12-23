@@ -23,20 +23,15 @@ const router = createRouter({
             component: Beheer,
             meta: { auth: true },
             children: [
-                { path: 'add', name: 'add', component: Add },
-                { path: 'edit', name: 'edit', component: Edit },
-                { path: 'overzicht', name: 'overzicht', component: Overzicht
-                 }
+                { path: 'add', name: 'beheer.add', component: Add },
+                { path: 'edit', name: 'beheer.edit', component: Edit },
+                { path: 'overzicht', name: 'beheer.overzicht', component: Overzicht },
             ],
         },
         { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },
     ],
 });
 
-// Routes met meta: { auth: true } zijn alleen voor ingelogde gebruikers.
-// Wie niet is ingelogd, gaat naar de loginpagina; ?redirect= onthoudt waar die heen wilde.
-// Routes met meta: { guest: true } (de loginpagina) zijn alleen voor wie nog niet is ingelogd;
-// wie al is ingelogd, gaat door naar beheer.
 router.beforeEach(async (to) => {
     const needsAuth = to.matched.some((record) => record.meta.auth);
     const guestOnly = to.matched.some((record) => record.meta.guest);
@@ -56,7 +51,6 @@ router.beforeEach(async (to) => {
     }
 });
 
-// Meldingen horen bij de pagina waar ze ontstonden; bij een nieuwe pagina verdwijnen ze.
 const { clearAfterNavigation } = useMessages();
 router.afterEach(clearAfterNavigation);
 

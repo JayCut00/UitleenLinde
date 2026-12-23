@@ -5,9 +5,9 @@
 <div class="beheer">
     <nav class="card" aria-label="Beheer">
         <ul>
-            <li><RouterLink class="link" :to="{ name: 'overzicht' }">• Overzicht</RouterLink></li>
-            <li><RouterLink class="link" :to="{ name: 'add' }">• Apparaat toevoegen</RouterLink></li>
-            <li><RouterLink class="link" :to="{ name: 'edit' }">• Apparaat bewerken</RouterLink></li>
+            <li><RouterLink class="link" :to="{ name: 'beheer.overzicht' }">• Overzicht</RouterLink></li>
+            <li><RouterLink class="link" :to="{ name: 'beheer.add' }">• Apparaat toevoegen</RouterLink></li>
+            <li><RouterLink class="link" :to="{ name: 'beheer.edit' }">• Apparaat bewerken</RouterLink></li>
         </ul>
     </nav>
 
