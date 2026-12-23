@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { saveTool } from '../../../composables/submit';
+import { handleDelete, saveTool } from '../../../composables/submit';
 import { useMessages } from '../../../composables/messages';
 
 const { showError, clear } = useMessages();
@@ -9,7 +9,7 @@ const props = defineProps({
     tool: { type: Object, default: null },
 });
 
-const emit = defineEmits(['saved']);
+const emit = defineEmits(['saved', 'deleted']);
 
 const statuses = [
     { value: 'in_orde', label: 'Beschikbaar' },
@@ -89,6 +89,16 @@ async function handleSubmit() {
 
     emit('saved', result.tool);
 }
+
+async function onDelete() {
+    const deleted = await handleDelete(props.tool);
+
+    if (deleted === false) {
+        showError('Het gereedschap kon niet worden verwijderd. Probeer het later opnieuw.');
+    } else if (deleted) {
+        emit('deleted', props.tool);
+    }
+}
 </script>
 
 <template>
@@ -101,7 +111,6 @@ async function handleSubmit() {
             </select>
 
             <label for="name">Naam gereedschap</label>
-            <!-- Dezelfde grenzen als de constanten in App\Models\Tool. -->
             <input id="name" v-model="toolForm.name" class="input" type="text" maxlength="255" required />
 
             <label for="description">Beschrijving</label>
@@ -140,7 +149,8 @@ async function handleSubmit() {
             <button type="button" class="input" @click="fileInput.click()">
                 {{ file || tool?.photo_path ? 'Andere foto kiezen' : 'Foto uploaden' }}
             </button>
-            <button type="submit" class="input">Opslaan</button>
+            <button type="submit" class="button">Opslaan</button>
+            <button v-if="tool" type="button" class="button delete" @click="onDelete">Verwijder gereedschap</button>
         </div>
     </form>
 </template>
@@ -152,6 +162,19 @@ label {
 
 button {
     padding: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.068);
+    border-radius: 10px;
+    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+    padding-bottom: 5px;
+    padding-left: 5px;
+}
+button.delete:hover {
+    background-color: rgb(172, 0, 0);
+    color: white;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+button.delete:active {
+    background-color:rgb(128, 0, 0)
 }
 
 button:hover {
@@ -171,6 +194,8 @@ button:active {
     padding-bottom: 5px;
     padding-left: 5px;
 }
+
+
 
 .radio-group {
     display: flex;

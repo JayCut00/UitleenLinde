@@ -2,6 +2,11 @@
 import { useMessages } from '../composables/messages';
 
 const { messages, dismiss } = useMessages();
+
+function runAction(message) {
+    dismiss(message.id);
+    message.action.handler();
+}
 </script>
 
 <template>
@@ -17,6 +22,9 @@ const { messages, dismiss } = useMessages();
                 {{ message.text }}
                 <RouterLink v-if="message.link" class="banner__link" :to="message.link.to">{{ message.link.text }}</RouterLink>
             </p>
+            <button v-if="message.action" type="button" class="banner__action" @click="runAction(message)">
+                {{ message.action.text }}
+            </button>
             <button type="button" class="banner__close" aria-label="Melding sluiten" @click="dismiss(message.id)">×</button>
         </div>
     </div>
@@ -69,6 +77,22 @@ const { messages, dismiss } = useMessages();
 .banner__link {
     margin-left: 0.25rem;
     text-decoration: underline;
+}
+
+.banner__action {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0.2rem 0.8rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.banner__action:hover,
+.banner__action:focus-visible {
+    background: #466c43;
+    border-color: #466c43;
+    color: #fff;
 }
 
 .banner__close {

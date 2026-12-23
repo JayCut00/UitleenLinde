@@ -56,7 +56,6 @@ class ToolStoreTest extends TestCase
 
     public function test_a_photo_is_stored_with_the_tool(): void
     {
-        // Een echte foto in plaats van UploadedFile::fake()->image(), want die heeft de GD-extensie nodig.
         $photo = new UploadedFile(public_path('product_photos/waterpas.jpg'), 'maaier.jpg', 'image/jpeg', null, true);
 
         $response = $this->actingAs(User::factory()->create())
@@ -118,7 +117,6 @@ class ToolStoreTest extends TestCase
     {
         $tool = Tool::firstWhere('sticker_number', 'L-004');
 
-        // Zoals het formulier het verstuurt: POST met _method=PUT, zodat er ook een foto mee kan.
         $this->actingAs(User::factory()->create())
             ->postJson("/api/tools/{$tool->id}", $this->validTool([
                 '_method' => 'PUT',
@@ -172,7 +170,6 @@ class ToolStoreTest extends TestCase
 
     public function test_a_replaced_seeder_photo_is_kept(): void
     {
-        // L-001 en L-002 delen boormachine.jpg; die mag niet verdwijnen als L-001 een nieuwe foto krijgt.
         $tool = Tool::firstWhere('sticker_number', 'L-001');
         $seederPhoto = public_path($tool->photo_path);
 
@@ -184,10 +181,48 @@ class ToolStoreTest extends TestCase
         $this->assertSame('product_photos/boormachine.jpg', Tool::firstWhere('sticker_number', 'L-002')->photo_path);
     }
 
-    /** Een echte foto in plaats van UploadedFile::fake()->image(), want die heeft de GD-extensie nodig. */
     private function photo(): UploadedFile
     {
         return new UploadedFile(public_path('product_photos/waterpas.jpg'), 'foto.jpg', 'image/jpeg', null, true);
+    }
+
+    public function test_a_deleted_tool_can_be_restored(): void
+    {
+        $tool = Tool::firstWhere('sticker_number', 'L-004');
+        $this->actingAs(User::factory()->create());
+
+        $this->deleteJson("/api/tools/{$tool->id}")->assertOk();
+        $this->assertSoftDeleted($tool);
+        $this->getJson("/api/tools/{$tool->id}")->assertNotFound();
+
+        $this->postJson("/api/tools/{$tool->id}/restore")
+            ->assertOk()
+            ->assertJsonPath('sticker_number', 'L-004')
+            ->assertJsonPath('category.name', 'Boren en zagen');
+
+        $this->assertNotSoftDeleted($tool);
+        $this->assertSame(1, $tool->fresh()->accessories()->count());
+    }
+
+    public function test_a_deleted_sticker_number_is_not_given_out_again(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->deleteJson('/api/tools/'.Tool::firstWhere('sticker_number', 'L-017')->id)->assertOk();
+
+        $this->postJson('/api/tools', $this->validTool())
+            ->assertCreated()
+            ->assertJsonPath('sticker_number', 'L-018');
+    }
+
+    public function test_a_guest_cannot_delete_or_restore_a_tool(): void
+    {
+        $tool = Tool::firstWhere('sticker_number', 'L-004');
+
+        $this->deleteJson("/api/tools/{$tool->id}")->assertUnauthorized();
+        $this->postJson("/api/tools/{$tool->id}/restore")->assertUnauthorized();
+
+        $this->assertNotSoftDeleted($tool);
     }
 
     public function test_a_guest_cannot_update_a_tool(): void
