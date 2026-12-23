@@ -32,7 +32,7 @@ const handleSubmit = async () => {
 </script>
 <template>
     <div class="login">
-        <form class="panels login__panel" @submit.prevent="handleSubmit">
+        <form class="card login__panel" @submit.prevent="handleSubmit">
             <p class="title">Inloggen:</p>
             <label for="email">E-mailadres</label>
             <input

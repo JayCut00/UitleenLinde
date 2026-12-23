@@ -62,12 +62,28 @@ const filteredTools = computed(() => selectedCategory.value
             </span>
         </li>
     </ul>
+    <hr>
     <footer>
-        <p class="inloggen"><RouterLink :to="{ name: 'login'}">Inloggen voor vrijwilligers</RouterLink></p>
+        <p class="inloggen"><RouterLink :to="{ name: 'login'}">Inloggen voor vrijwilligers</RouterLink>
+
+        </p>
     </footer>
 </template>
 </template>
 <style scoped>
+.inloggen {
+    color: #466c43;
+    font-weight: bold;
+}
+hr {
+    height: 1px;
+    color: #cfcfcf;
+    background: #cfcfcf;
+    font-size: 0;
+    border: 0;
+    opacity: 0.5;
+}
+
 .catalogus__link {
     display: block;
     width: 100%;

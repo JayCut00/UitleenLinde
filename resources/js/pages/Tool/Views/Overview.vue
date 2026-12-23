@@ -39,8 +39,8 @@ onMounted(fetchTool);
     <RouterLink :to="{name: 'catalogus'}"><p class="returnButton">↩Terug naar overzicht</p></RouterLink>
     <p v-if="loading" role="status">Gereedschap wordt geladen...</p>
     <p v-else-if="error" role="alert">{{ error }}</p>
-    <div v-else class="details">
-        <div class="panels">
+    <div v-else class="card-grid">
+        <div class="card">
             <span
                 class="status"
                 :class="{ 'status--unavailable': tool.status !== 'in_orde' }"
@@ -51,7 +51,7 @@ onMounted(fetchTool);
                 <img v-if="tool.photo_path" :src="`/${tool.photo_path}`" :alt="tool.name" />
             </div>
         </div>
-        <div class="panels">
+        <div class="card">
             <div class="product_details">
                 <h1 class="article_name">{{ tool.name }}</h1>
                 <p>Categorie: {{ tool.category.name }}</p>
@@ -63,7 +63,7 @@ onMounted(fetchTool);
                 </article>
             </div>
         </div>
-        <div class="panels" v-if="tool.safety_warning">
+        <div class="card" v-if="tool.safety_warning">
             <p class="title">Veiligheidswaarschuwing</p><br>
             {{ tool.safety_warning }}</div>
     </div>

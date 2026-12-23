@@ -1,5 +1,5 @@
 @layer components {
-    .details {
+    .card-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
@@ -8,7 +8,7 @@
         margin-right: 0px;
     }
 
-    .panels {
+    .card {
         padding: 1rem;
         font-size: 18px;
         display: flex;
@@ -22,7 +22,7 @@
     }
 
     @media (max-width: 700px) {
-        .details {
+        .card-grid {
             grid-template-columns: minmax(0, 1fr);
             margin-left: 0;
         }
