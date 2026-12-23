@@ -1,16 +1,31 @@
 <script setup>
 import { onMounted, ref } from 'vue';
+import { useMessages } from '../../../composables/messages';
+
+const { showError } = useMessages();
 
 const tools = ref([]);
 
+function formatStatus(status) {
+    return status
+        .split('_')
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+}
+
 onMounted(async () => {
-    const response = await fetch('/api/tools');
+    try {
+        const response = await fetch('/api/tools', { headers: { Accept: 'application/json' } });
 
-    if (!response.ok) {
-        throw new Error('De materialen konden niet worden geladen');
+        if (!response.ok) {
+            throw new Error(`Gereedschap ophalen mislukt (status ${response.status})`);
+        }
+
+        tools.value = await response.json();
+    } catch (e) {
+        console.error(e);
+        showError('De materialen konden niet worden geladen.');
     }
-
-    tools.value = await response.json();
 });
 </script>
 
@@ -22,14 +37,16 @@ onMounted(async () => {
                 <th>Naam</th>
                 <th>Omschrijving</th>
                 <th>Uitleenperiode</th>
+                <th>Status</th>
             </tr>
         </thead>
         <tbody>
-            <tr v-for="tool in tools" :key="tool.id">
+            <tr v-for="tool in tools" :key="tool.sticker_number">
                 <td>{{ tool.sticker_number }}</td>
                 <td>{{ tool.name }}</td>
                 <td>{{ tool.description }}</td>
                 <td>{{ tool.loan_period_days }}</td>
+                <td>{{ formatStatus(tool.status) }}</td>
             </tr>
         </tbody>
     </table>
