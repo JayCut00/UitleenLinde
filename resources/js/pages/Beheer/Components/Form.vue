@@ -117,7 +117,7 @@ async function onDelete() {
             <input id="description" v-model="toolForm.description" class="input" type="text" maxlength="255" required />
 
             <label for="loan_period">Leenperiode (dagen)</label>
-            <input id="loan_period" v-model="toolForm.loan_period" type="number" min="1" max="365" class="input" required />
+            <input id="loan_period" v-model="toolForm.loan_period" type="number" min="1" max="30" class="input" required />
 
             <fieldset class="radio-group">
                 <legend>Veiligheidswaarschuwing</legend>

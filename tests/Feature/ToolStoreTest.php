@@ -102,6 +102,19 @@ class ToolStoreTest extends TestCase
             ->assertJsonValidationErrors(['name', 'description', 'safety_warning', 'loan_period_days']);
     }
 
+    public function test_the_loan_period_is_at_most_30_days(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->postJson('/api/tools', $this->validTool(['loan_period_days' => 30]))
+            ->assertCreated()
+            ->assertJsonPath('loan_period_days', 30);
+
+        $this->postJson('/api/tools', $this->validTool(['loan_period_days' => 31]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('loan_period_days');
+    }
+
     public function test_texts_of_exactly_the_maximum_are_accepted(): void
     {
         $this->actingAs(User::factory()->create())
