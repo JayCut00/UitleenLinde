@@ -64,8 +64,8 @@ class ToolStoreTest extends TestCase
             ->assertCreated();
 
         $path = $response->json('photo_path');
-        $this->assertStringStartsWith('product_photos/', $path);
-        Storage::disk('product_photos')->assertExists(substr($path, strlen('product_photos/')));
+        $this->assertStringStartsWith('product_photos/uploads/', $path);
+        Storage::disk('product_photos')->assertExists(substr($path, strlen('product_photos/uploads/')));
     }
 
     public function test_a_guest_cannot_add_a_tool(): void
@@ -135,6 +135,59 @@ class ToolStoreTest extends TestCase
         $this->assertSame('L-004', $tool->sticker_number);
         $this->assertNull($tool->safety_warning);
         $this->assertSame('product_photos/tegelzaag.jpg', $tool->photo_path);
+    }
+
+    public function test_a_replaced_uploaded_photo_is_deleted(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $disk = Storage::disk('product_photos');
+
+        $old = $this->post('/api/tools', $this->validTool(['photo' => $this->photo()]), ['Accept' => 'application/json'])
+            ->assertCreated()
+            ->json();
+        $oldFile = basename($old['photo_path']);
+        $disk->assertExists($oldFile);
+
+        $new = $this->post("/api/tools/{$old['id']}", $this->validTool(['_method' => 'PUT', 'photo' => $this->photo()]), ['Accept' => 'application/json'])
+            ->assertOk()
+            ->json();
+
+        $disk->assertMissing($oldFile);
+        $disk->assertExists(basename($new['photo_path']));
+    }
+
+    public function test_an_uploaded_photo_stays_when_no_new_photo_is_chosen(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $tool = $this->post('/api/tools', $this->validTool(['photo' => $this->photo()]), ['Accept' => 'application/json'])
+            ->json();
+
+        $this->postJson("/api/tools/{$tool['id']}", $this->validTool(['_method' => 'PUT', 'name' => 'Andere naam']))
+            ->assertOk()
+            ->assertJsonPath('photo_path', $tool['photo_path']);
+
+        Storage::disk('product_photos')->assertExists(basename($tool['photo_path']));
+    }
+
+    public function test_a_replaced_seeder_photo_is_kept(): void
+    {
+        // L-001 en L-002 delen boormachine.jpg; die mag niet verdwijnen als L-001 een nieuwe foto krijgt.
+        $tool = Tool::firstWhere('sticker_number', 'L-001');
+        $seederPhoto = public_path($tool->photo_path);
+
+        $this->actingAs(User::factory()->create())
+            ->post("/api/tools/{$tool->id}", $this->validTool(['_method' => 'PUT', 'photo' => $this->photo()]), ['Accept' => 'application/json'])
+            ->assertOk();
+
+        $this->assertFileExists($seederPhoto);
+        $this->assertSame('product_photos/boormachine.jpg', Tool::firstWhere('sticker_number', 'L-002')->photo_path);
+    }
+
+    /** Een echte foto in plaats van UploadedFile::fake()->image(), want die heeft de GD-extensie nodig. */
+    private function photo(): UploadedFile
+    {
+        return new UploadedFile(public_path('product_photos/waterpas.jpg'), 'foto.jpg', 'image/jpeg', null, true);
     }
 
     public function test_a_guest_cannot_update_a_tool(): void

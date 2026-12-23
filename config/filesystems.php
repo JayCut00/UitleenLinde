@@ -47,10 +47,11 @@ return [
             'report' => false,
         ],
 
-        // Productfoto's staan in public/product_photos, net als de foto's uit de InventorySeeder.
+        // Geüploade productfoto's. Eigen submap naast de foto's uit de InventorySeeder,
+        // zodat uploads buiten Git blijven (zie .gitignore).
         'product_photos' => [
             'driver' => 'local',
-            'root' => public_path('product_photos'),
+            'root' => public_path('product_photos/uploads'),
             'visibility' => 'public',
             'throw' => true,
             'report' => false,

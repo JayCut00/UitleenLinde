@@ -7,10 +7,14 @@ use App\Models\Tool;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ToolController extends Controller
 {
+    /** Begin van photo_path voor geüploade foto's (de opslaglocatie product_photos). */
+    private const UPLOAD_PREFIX = 'product_photos/uploads/';
+
     /**
      * Slaat een nieuw apparaat op. Het stickernummer wordt automatisch uitgedeeld.
      */
@@ -34,9 +38,29 @@ class ToolController extends Controller
      */
     public function update(Request $request, Tool $tool): JsonResponse
     {
+        $oldPhoto = $tool->photo_path;
+
         $tool->update($this->validated($request));
 
+        if ($tool->photo_path !== $oldPhoto) {
+            $this->deleteUploadedPhoto($oldPhoto);
+        }
+
         return response()->json($tool->load('category'));
+    }
+
+    /**
+     * Verwijdert een vervangen foto, maar alleen als het een upload is.
+     * Elke upload heeft een unieke naam en hoort bij één apparaat. Foto's uit de
+     * InventorySeeder worden soms gedeeld (L-001 en L-002) en blijven dus altijd staan.
+     */
+    private function deleteUploadedPhoto(?string $path): void
+    {
+        $prefix = self::UPLOAD_PREFIX;
+
+        if ($path !== null && str_starts_with($path, $prefix)) {
+            Storage::disk('product_photos')->delete(substr($path, strlen($prefix)));
+        }
     }
 
     /**
@@ -57,7 +81,7 @@ class ToolController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $data['photo_path'] = 'product_photos/'.$request->file('photo')->store('', 'product_photos');
+            $data['photo_path'] = self::UPLOAD_PREFIX.$request->file('photo')->store('', 'product_photos');
         }
         unset($data['photo']);
 
