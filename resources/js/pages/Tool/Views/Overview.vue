@@ -57,10 +57,9 @@ onMounted(fetchTool);
                 <p>Categorie: {{ tool.category.name }}</p>
                 <p>Leentermijn: {{ tool.loan_period_days }} dagen</p>
                 <hr>
-                <br>
                 <article>
-                <p class="titlebar">Beschrijving</p><hr><br>
-                    {{ tool.description }}
+                <p class="title">Beschrijving</p><hr>
+                    <p class="description">{{ tool.description }}</p>
                 </article>
             </div>
         </div>
@@ -71,8 +70,13 @@ onMounted(fetchTool);
 </template>
 
 <style scoped>
+.description {
+    margin-top: 20px;
+    padding-left: 10px;
+}
 .title {
     font-weight: bold;
+    text-align: center;
 }
 .returnButton {
     color: #466c43;
@@ -81,15 +85,12 @@ onMounted(fetchTool);
     padding-top: 10px;
 }
 
-.titlebar {
-    text-align: center;
-}
-
 hr {
     opacity: 0.5;
 }
 
 article {
+    margin-top: 70px;
     border-radius: 10px;
     width: 100%;
     color: #466c43;
