@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { RouterLink, useRoute } from 'vue-router';
 
 const route = useRoute();
 
@@ -36,10 +36,17 @@ onMounted(fetchTool);
 </script>
 
 <template>
+    <RouterLink :to="{name: 'catalogus'}"><p class="returnButton">↩Terug naar overzicht</p></RouterLink>
     <p v-if="loading" role="status">Gereedschap wordt geladen...</p>
     <p v-else-if="error" role="alert">{{ error }}</p>
-    <article v-else class="panels">
+    <div v-else class="panels">
         <div class="details">
+            <span
+                class="status"
+                :class="{ 'status--unavailable': tool.status !== 'in_orde' }"
+            >
+                {{ tool.status_label }}
+            </span>
             <div class="product_photo">
                 <img v-if="tool.photo_path" :src="`/${tool.photo_path}`" :alt="tool.name" />
             </div>
@@ -48,29 +55,63 @@ onMounted(fetchTool);
             <div class="product_details">
                 <h1 class="article_name">{{ tool.name }}</h1>
                 <p>Categorie: {{ tool.category.name }}</p>
-                <p>Status: {{ tool.status_label }}</p>
                 <p>Leentermijn: {{ tool.loan_period_days }} dagen</p>
+                <hr>
                 <br>
-                <button type="button" class="collapsible">▼ uitleen geschiedenis</button>
-                <div class="content">
-                    DATA HIER
-                </div>
+                <article>
+                <p class="titlebar">Beschrijving</p><hr><br>
+                    {{ tool.description }}
+                </article>
             </div>
         </div>
-    </article>
+        <p class="details" v-if="tool.safety_warning">
+            <p class="title">Veiligheidswaarschuwing</p><br>
+            {{ tool.safety_warning }}</p>
+    </div>
 </template>
 
 <style scoped>
-.collapsible {
-  background-color: #eee;
-  color: #444;
-  cursor: pointer;
-  padding: 18px;
-  width: 100%;
-  border: none;
-  text-align: left;
-  outline: none;
-  font-size: 15px;
+.title {
+    font-weight: bold;
+}
+.returnButton {
+    color: #466c43;
+    font-weight: bold;
+    padding-left: 10px;
+    padding-top: 10px;
+}
+
+.titlebar {
+    text-align: center;
+}
+
+hr {
+    opacity: 0.5;
+}
+
+article {
+    border-radius: 10px;
+    width: 100%;
+    color: #466c43;
+    padding: 10px;
+    overflow-wrap: anywhere;
+    background: #466c433d;
+    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+
+}
+
+.status {
+    color: #ffffff;
+    font-weight: 600;
+    border: 1px solid #466c43;
+    border-radius: 10px;
+    padding: 5px;
+    background: #466c43;
+}
+
+.status--unavailable {
+    border-color: #a33a2c;
+    background: #a33a2c;
 }
 
 .article_name {
@@ -78,6 +119,7 @@ onMounted(fetchTool);
 }
 
 .product_details {
+    align-self: stretch;
     margin-left: 10px;
 }
 
@@ -91,13 +133,12 @@ onMounted(fetchTool);
     gap: 1rem;
     padding: 1rem;
     margin-left: 10px;
-    margin-right: 10px;
+    margin-right: 0px;
 }
 
 .details {
     padding: 1rem;
     font-size: 18px;
-
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -106,5 +147,12 @@ onMounted(fetchTool);
     border-radius: 12px;
     background: #fff;
     box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+}
+
+@media (max-width: 700px) {
+    .panels {
+        grid-template-columns: minmax(0, 1fr);
+        margin-left: 0;
+    }
 }
 </style>
