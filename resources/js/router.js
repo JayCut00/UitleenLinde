@@ -12,7 +12,7 @@ const router = createRouter({
         { path: '/', redirect: { name: 'catalogus' } },
         { path: '/catalogus', name: 'catalogus', component: Catalogus },
         { path: '/catalogus/:tool', name: 'overview', component: Overview },
-        { path: '/login', name: 'login', component: Login },
+        { path: '/login', name: 'login', component: Login, meta: { guest: true } },
         { path: '/beheer', name: 'beheer', component: Beheer, meta: { auth: true } },
         { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },
     ],
@@ -20,9 +20,24 @@ const router = createRouter({
 
 // Routes met meta: { auth: true } zijn alleen voor ingelogde gebruikers.
 // Wie niet is ingelogd, gaat naar de loginpagina; ?redirect= onthoudt waar die heen wilde.
+// Routes met meta: { guest: true } (de loginpagina) zijn alleen voor wie nog niet is ingelogd;
+// wie al is ingelogd, gaat door naar beheer.
 router.beforeEach(async (to) => {
-    if (to.matched.some((record) => record.meta.auth) && !(await isLoggedIn())) {
+    const needsAuth = to.matched.some((record) => record.meta.auth);
+    const guestOnly = to.matched.some((record) => record.meta.guest);
+
+    if (!needsAuth && !guestOnly) {
+        return;
+    }
+
+    const loggedIn = await isLoggedIn();
+
+    if (needsAuth && !loggedIn) {
         return { name: 'login', query: { redirect: to.fullPath } };
+    }
+
+    if (guestOnly && loggedIn) {
+        return { name: 'beheer' };
     }
 });
 

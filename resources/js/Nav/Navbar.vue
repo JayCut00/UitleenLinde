@@ -1,3 +1,20 @@
+<script setup>
+import { onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { isLoggedIn, loggedIn, logout } from '../auth';
+
+const router = useRouter();
+
+// Bij het laden van de app één keer vragen of er iemand is ingelogd.
+onMounted(isLoggedIn);
+
+async function handleLogout() {
+	if (await logout()) {
+		router.push({ name: 'catalogus' });
+	}
+}
+</script>
+
 <template>
 	<header class="navbar">
 		<nav class="navbar__inner" aria-label="Hoofdnavigatie">
@@ -6,7 +23,10 @@
 				<span>Buurthuis Linde</span>
 			</RouterLink>
 
-			<RouterLink class="navbar__link" to="/catalogus">Catalogus</RouterLink>
+			<div class="navbar__links">
+				<RouterLink class="navbar__link" to="/catalogus">Catalogus</RouterLink>
+				<button v-if="loggedIn" type="button" class="navbar__link" @click="handleLogout">Uitloggen</button>
+			</div>
 		</nav>
 		<div class="navbar__divider" aria-hidden="true"></div>
 	</header>
@@ -47,7 +67,14 @@
 	object-fit: contain;
 }
 
+.navbar__links {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
 .navbar__link {
+	cursor: pointer;
 	padding: 0.65rem 1.15rem;
 	border-radius: 999px;
 	background: #edf4e9;

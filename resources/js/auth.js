@@ -1,10 +1,13 @@
+import { ref } from 'vue';
+
 /**
- * Logt in met e-mail en wachtwoord.
- * Geeft null terug als het lukt, en anders een foutmelding voor de gebruiker.
+ * Of er iemand is ingelogd, gedeeld door de hele app (bijvoorbeeld de navbar).
+ * Wordt bijgewerkt door login(), logout() en isLoggedIn().
  */
+export const loggedIn = ref(false);
+
 export async function login(email, password) {
     try {
-        // Laravel zet hiermee de XSRF-TOKEN-cookie; zonder dat token weigert het de POST.
         await fetch('/sanctum/csrf-cookie', { credentials: 'same-origin' });
 
         const response = await fetch('/api/login', {
@@ -19,6 +22,7 @@ export async function login(email, password) {
         });
 
         if (response.ok) {
+            loggedIn.value = true;
             return null;
         }
 
@@ -38,15 +42,38 @@ export async function login(email, password) {
     }
 }
 
+/**
+ * Logt uit. Geeft true terug als het gelukt is.
+ */
+export async function logout() {
+    try {
+        const response = await fetch('/api/logout', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                Accept: 'application/json',
+                'X-XSRF-TOKEN': readCookie('XSRF-TOKEN'),
+            },
+        });
+
+        // 401: de sessie was al verlopen, dus de gebruiker is sowieso uitgelogd.
+        if (!response.ok && response.status !== 401) {
+            throw new Error(`Uitloggen mislukt (status ${response.status})`);
+        }
+
+        loggedIn.value = false;
+        return true;
+    } catch (e) {
+        console.error(e);
+        return false;
+    }
+}
+
 function readCookie(name) {
     const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
     return match ? decodeURIComponent(match[1]) : '';
 }
 
-/**
- * Vraagt de server of er iemand is ingelogd.
- * GET /api/user geeft de ingelogde gebruiker terug, of 401 als er niemand is ingelogd.
- */
 export async function isLoggedIn() {
     try {
         const response = await fetch('/api/user', {
@@ -54,8 +81,10 @@ export async function isLoggedIn() {
             credentials: 'same-origin',
         });
 
-        return response.ok;
+        loggedIn.value = response.ok;
     } catch {
-        return false;
+        loggedIn.value = false;
     }
+
+    return loggedIn.value;
 }
