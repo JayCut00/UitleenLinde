@@ -71,37 +71,37 @@ class InventorySeeder extends Seeder
      * Per voorwerp: sticker, naam, beschrijving, uitleentermijn in dagen,
      * veiligheidswaarschuwing en accessoires (naam => aantal, null = onbekend).
      *
-     * @return array<string, list<array{string, string, string, int, string, array<string, int|null>}>>
+     * @return array<string, list<array{string, string, string, int, ?string, array<string, int|null>}>>
      */
     private function inventory(): array
     {
         return [
             'Boren en zagen' => [
-                ['L-001', 'Boormachine', 'Boormachine Bosch blauw in koffer met bijbehorende boortjes', 7, 'Draag een veiligheidsbril', ['Koffer met boortjes' => 1]],
-                ['L-002', 'Boormachine', 'Boormachine Bosch blauw in koffer met bijbehorende boortjes', 7, 'Draag een veiligheidsbril', ['Koffer met boortjes' => 1]],
-                ['L-003', 'Klopboormachine', 'Klopboormachine Bosch', 7, 'Draag gehoorbescherming en veiligheidsbril', []],
+                ['L-001', 'Boormachine', 'Boormachine Bosch blauw in koffer met bijbehorende boortjes', 7, null, ['Koffer met boortjes' => 1]],
+                ['L-002', 'Boormachine', 'Boormachine Bosch blauw in koffer met bijbehorende boortjes', 7, null, ['Koffer met boortjes' => 1]],
+                ['L-003', 'Klopboormachine', 'Klopboormachine Bosch', 7, null, []],
                 ['L-004', 'Tegelzaag', 'Tegelzaag met diamantschijf', 3, 'Draag veiligheidsbril en stofmasker', ['Reserve zaagblad' => 1]],
-                ['L-005', 'Decoupeerzaag', 'Decoupeerzaag Bosch', 7, 'Stekker eruit bij wisselen zaagblad', ['Zaagblaadjes' => null]],
+                ['L-005', 'Decoupeerzaag', 'Decoupeerzaag Bosch', 7, null, ['Zaagblaadjes' => null]],
             ],
             'Tuin' => [
-                ['L-006', 'Heggenschaar', 'Heggenschaar elektrisch', 7, 'Houd snoer weg van de messen', ['Beschermkap' => 1]],
-                ['L-007', 'Elektrische maaier', 'Elektrische maaier Bosch', 7, 'Houd handen en voeten weg van het mes', []],
-                ['L-008', 'Kruiwagen', 'Kruiwagen Ford', 7, 'Niet overbeladen, til met rechte rug', []],
-                ['L-009', 'Bladblazer', 'Bladblazer Stihl', 7, 'Draag gehoorbescherming en veiligheidsbril', []],
+                ['L-006', 'Heggenschaar', 'Heggenschaar elektrisch', 7, null, ['Beschermkap' => 1]],
+                ['L-007', 'Elektrische maaier', 'Elektrische maaier Bosch', 7, null, []],
+                ['L-008', 'Kruiwagen', 'Kruiwagen Ford', 7, null, []],
+                ['L-009', 'Bladblazer', 'Bladblazer Stihl', 7, null, []],
             ],
             'Schoonmaken' => [
                 ['L-010', 'Hogedrukreiniger', 'Hogedrukreiniger Karcher', 3, 'Nooit op mensen of dieren richten', ['Lans' => 1, 'Opzetstuk' => 3]],
-                ['L-011', 'Tapijtreiniger', 'Tapijtreiniger blauw', 7, 'Stekker eruit bij vullen of legen', []],
+                ['L-011', 'Tapijtreiniger', 'Tapijtreiniger blauw', 7, null, []],
             ],
             'Klussen in huis' => [
-                ['L-012', 'Behangafstomer', 'Behangafstomer deWalt', 7, 'Pas op voor hete stoom', []],
-                ['L-013', 'Kitpistool', 'Kitpistool metaal rood', 7, 'Zorg voor goede ventilatie', []],
-                ['L-014', 'Waterpas', 'Waterpas Ivena', 7, 'Niet laten vallen, kan breken', []],
-                ['L-015', 'Set schroevendraaiers', '3x kruiskop, 4x platkop, Torx 5 tm 25', 7, 'Niet gebruiken onder spanning', []],
+                ['L-012', 'Behangafstomer', 'Behangafstomer deWalt', 7, null, []],
+                ['L-013', 'Kitpistool', 'Kitpistool metaal rood', 7, null, []],
+                ['L-014', 'Waterpas', 'Waterpas Ivena', 7, null, []],
+                ['L-015', 'Set schroevendraaiers', '3x kruiskop, 4x platkop, Torx 5 tm 25', 7, null, []],
             ],
             'Ladders' => [
-                ['L-016', '3-treden-trap', 'Keukentrapje', 7, 'Alleen op vlakke ondergrond gebruiken', []],
-                ['L-017', 'Ladder van 4 meter', 'Ladder uitschuifbaar', 7, 'Controleer vergrendeling, zet stabiel neer', []],
+                ['L-016', '3-treden-trap', 'Keukentrapje', 7, null, []],
+                ['L-017', 'Ladder van 4 meter', 'Ladder uitschuifbaar', 7, null, []],
             ],
         ];
     }
