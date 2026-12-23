@@ -47,6 +47,15 @@ return [
             'report' => false,
         ],
 
+        // Productfoto's staan in public/product_photos, net als de foto's uit de InventorySeeder.
+        'product_photos' => [
+            'driver' => 'local',
+            'root' => public_path('product_photos'),
+            'visibility' => 'public',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

@@ -21,6 +21,18 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 ])]
 class Tool extends Model
 {
+    public const MAX_NAME_LENGTH = 255;
+
+    public const MAX_DESCRIPTION_LENGTH = 255;
+
+    public const MAX_SAFETY_WARNING_LENGTH = 1000;
+
+    public const MIN_LOAN_PERIOD_DAYS = 1;
+
+    public const MAX_LOAN_PERIOD_DAYS = 365;
+
+    public const MAX_PHOTO_KB = 5120;
+
     /**@var list<string> */
     protected $appends = ['status_label'];
 
