@@ -51,8 +51,9 @@ const filteredTools = computed(() => selectedCategory.value
                 class="catalogus__link"
             >
                 <img class="catalogus__photo" :src="`/${tool.photo_path}`" :alt="tool.name" />
-            <span class="catalogus__name">{{ tool.name }}</span>
-            </RouterLink></div>
+            </RouterLink>
+            <RouterLink :to="{ name: 'overview', params: { tool: tool.id }}"><span class="catalogus__name">{{ tool.name }}</span></RouterLink>
+            </div>
             <span
                 class="catalogus__status"
                 :class="{ 'catalogus__status--unavailable': tool.status !== 'in_orde' }"

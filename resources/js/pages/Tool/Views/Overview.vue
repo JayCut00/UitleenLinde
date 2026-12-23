@@ -63,9 +63,9 @@ onMounted(fetchTool);
                 </article>
             </div>
         </div>
-        <p class="details" v-if="tool.safety_warning">
+        <div class="details" v-if="tool.safety_warning">
             <p class="title">Veiligheidswaarschuwing</p><br>
-            {{ tool.safety_warning }}</p>
+            {{ tool.safety_warning }}</div>
     </div>
 </template>
 
