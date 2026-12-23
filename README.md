@@ -6,7 +6,7 @@ Dit is een laravel + vue project voor een volgsysteem van uitgeleende goederen v
 
 ## Over het project
 
-Het buurthuis houdt de uitleen van materialen bij in een schriftje. Deze webapp zorgt voor een overzichtelijke inventaris en notities voor het uitleenproces. In dit project staan fictieve inloggegevens.
+Het buurthuis houdt de uitleen van materialen bij in een schriftje. Deze webapp zorgt voor een overzichtelijke inventaris en notities voor het uitleenproces. In dit project staan fictieve inloggegevens, (ria/henk)@linde.nl, ww: password.
 
 ## Techstack
 

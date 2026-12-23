@@ -63,4 +63,31 @@ class LoginTest extends TestCase
     {
         $this->getJson('/api/user')->assertUnauthorized();
     }
+
+    public function test_a_volunteer_can_log_out(): void
+    {
+        $this->postJson('/api/login', ['email' => 'henk@linde.nl', 'password' => 'password'])->assertOk();
+
+        $this->postJson('/api/logout')->assertNoContent();
+
+        $this->assertGuest('web');
+
+        // In een test onthoudt Laravel de gebruiker tussen verzoeken; een echte browser begint elk verzoek opnieuw.
+        $this->app['auth']->forgetGuards();
+        $this->getJson('/api/user')->assertUnauthorized();
+    }
+
+    public function test_a_guest_cannot_log_out(): void
+    {
+        $this->postJson('/api/logout')->assertUnauthorized();
+    }
+
+    public function test_the_default_test_user_does_not_exist(): void
+    {
+        $this->seed();
+
+        $this->assertDatabaseMissing('users', ['email' => 'test@example.com']);
+        $this->postJson('/api/login', ['email' => 'test@example.com', 'password' => 'password'])
+            ->assertUnprocessable();
+    }
 }
