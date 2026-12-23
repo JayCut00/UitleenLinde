@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { login } from '../../../auth';
+import { useMessages } from '../../../composables/messages';
 
 const route = useRoute();
 const router = useRouter();
@@ -10,22 +11,25 @@ const form = ref({
     email: '',
     password: '',
 });
-const error = ref('');
+const { showError, showSuccess, clear } = useMessages();
 
 const handleSubmit = async () => {
-    error.value = '';
+    clear();
 
-    error.value = (await login(form.value.email, form.value.password)) ?? '';
+    const error = await login(form.value.email, form.value.password);
 
-    if (error.value) {
+    if (error) {
+        showError(error);
         form.value.password = '';
         return;
     }
 
+    showSuccess('Je bent ingelogd.', { persist: true });
+
     const redirect = route.query.redirect;
     const target = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
         ? redirect
-        : { name: 'beheer' };
+        : { name: 'beheer.overzicht' };
 
     router.push(target);
 };
@@ -54,17 +58,11 @@ const handleSubmit = async () => {
                 placeholder="••••••"
                 required
             />
-            <p v-if="error" class="error" role="alert">{{ error }}</p>
             <button class="input" type="submit">Log in</button>
         </form>
     </div>
 </template>
 <style scoped>
-.error {
-    color: #a33a2c;
-    font-weight: 600;
-}
-
 button:hover {
     background-color: #466c43;
     color: white;
@@ -82,7 +80,6 @@ button:active {
 
 }
 
-/* Vult het scherm onder de navbar (77px, op mobiel 67px) en zet het paneel in het midden. */
 .login {
     min-height: calc(100dvh - 77px);
     display: grid;

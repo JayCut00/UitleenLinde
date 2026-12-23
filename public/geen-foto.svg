@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Geen foto">
+  <rect width="400" height="300" fill="#edf4e9"/>
+  <g fill="none" stroke="#769b70" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="140" y="85" width="120" height="90" rx="10"/>
+    <circle cx="170" cy="113" r="10"/>
+    <path d="M140 160l35-30 25 20 20-15 40 30"/>
+  </g>
+  <text x="200" y="220" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#466c43">Geen foto</text>
+</svg>

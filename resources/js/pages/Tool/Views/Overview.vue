@@ -1,12 +1,15 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
+import { useMessages } from '../../../composables/messages';
+
+const { showError } = useMessages();
 
 const route = useRoute();
 
 const tool = ref(null);
 const loading = ref(true);
-const error = ref('');
+const error = ref(false);
 
 async function fetchTool() {
     try {
@@ -15,7 +18,8 @@ async function fetchTool() {
         });
 
         if (response.status === 404) {
-            error.value = 'Dit gereedschap bestaat niet.';
+            error.value = true;
+            showError('Dit gereedschap bestaat niet.');
             return;
         }
 
@@ -26,7 +30,8 @@ async function fetchTool() {
         tool.value = await response.json();
     } catch (e) {
         console.error(e);
-        error.value = 'Het gereedschap kon niet worden geladen. Probeer het later opnieuw.';
+        error.value = true;
+        showError('Het gereedschap kon niet worden geladen. Probeer het later opnieuw.');
     } finally {
         loading.value = false;
     }
@@ -38,8 +43,7 @@ onMounted(fetchTool);
 <template>
     <RouterLink :to="{name: 'catalogus'}"><p class="returnButton">↩Terug naar overzicht</p></RouterLink>
     <p v-if="loading" role="status">Gereedschap wordt geladen...</p>
-    <p v-else-if="error" role="alert">{{ error }}</p>
-    <div v-else class="card-grid">
+    <div v-else-if="!error" class="card-grid">
         <div class="card">
             <span
                 class="status"

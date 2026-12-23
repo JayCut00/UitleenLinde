@@ -13,7 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Laat de Vue-app via de sessiecookie inloggen op /api (Sanctum SPA-authenticatie).
         $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions): void {

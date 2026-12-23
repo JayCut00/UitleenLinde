@@ -32,7 +32,6 @@ class LoginController extends Controller
     {
         Auth::guard('web')->logout();
 
-        // Sessie leegmaken en een nieuw CSRF-token geven, zodat de oude sessie niet meer bruikbaar is.
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

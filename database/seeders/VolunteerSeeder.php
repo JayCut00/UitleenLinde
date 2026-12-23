@@ -7,10 +7,6 @@ use Illuminate\Database\Seeder;
 
 class VolunteerSeeder extends Seeder
 {
-    /**
-     * Vrijwilligers die kunnen inloggen. Dit zijn testaccounts met een
-     * onveilig wachtwoord: alleen bedoeld voor ontwikkeling.
-     */
     public function run(): void
     {
         $volunteers = [

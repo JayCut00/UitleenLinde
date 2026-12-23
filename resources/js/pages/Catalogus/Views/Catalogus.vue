@@ -1,6 +1,9 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import CatNav from '../Components/CatNav.vue';
+import { useMessages } from '../../../composables/messages';
+
+const { showError } = useMessages();
 
 
 onMounted(async () => {
@@ -16,13 +19,14 @@ onMounted(async () => {
         tools.value = await response.json()
     } catch (e) {
         console.error(e)
-        error.value = 'Het gereedschap kon niet worden geladen. Probeer het later opnieuw.'
+        error.value = true
+        showError('Het gereedschap kon niet worden geladen. Probeer het later opnieuw.')
     } finally {
         loading.value = false
     }
 })
 const loading = ref(true);
-const error = ref('')
+const error = ref(false)
 
 const tools = ref([])
 const selectedCategory = ref('')
@@ -39,8 +43,7 @@ const filteredTools = computed(() => selectedCategory.value
 </script>
 <template>
 <p v-if="loading" class="catalogus__message" role="status">Gereedschap wordt geladen...</p>
-<p v-else-if="error" class="catalogus__message catalogus__message--error" role="alert">{{ error }}</p>
-<template v-else>
+<template v-else-if="!error">
     <CatNav v-model="selectedCategory" :categories="categories" />
     <ul class="catalogus">
         <li v-for="tool in filteredTools" :key="tool.id" class="catalogus__item">
@@ -95,11 +98,6 @@ hr {
     color: #223726;
     font-size: 18px;
     text-align: center;
-}
-
-.catalogus__message--error {
-    color: #a33a2c;
-    font-weight: 600;
 }
 
 .catalogus__status {

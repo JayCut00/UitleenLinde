@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\ToolController;
+use App\Models\Category;
 use App\Models\Tool;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +12,14 @@ Route::get('/tools', function () {
 });
 Route::get('/tools/{tool}', function (Tool $tool) {
     return $tool->load('category');
+});
+Route::post('/tools', [ToolController::class, 'store'])->middleware('auth:sanctum');
+Route::put('/tools/{tool}', [ToolController::class, 'update'])->middleware('auth:sanctum');
+Route::delete('/tools/{tool}', [ToolController::class, 'destroy'])->middleware('auth:sanctum');
+Route::post('/tools/{tool}/restore', [ToolController::class, 'restore'])->middleware('auth:sanctum')->withTrashed();
+
+Route::get('/categories', function () {
+    return Category::orderBy('name')->get(['id', 'name']);
 });
 
 Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:5,1');

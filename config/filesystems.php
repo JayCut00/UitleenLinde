@@ -47,6 +47,14 @@ return [
             'report' => false,
         ],
 
+        'product_photos' => [
+            'driver' => 'local',
+            'root' => public_path('product_photos/uploads'),
+            'visibility' => 'public',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
