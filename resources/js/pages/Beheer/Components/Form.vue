@@ -103,7 +103,7 @@ button {
     padding: 5px;
     border: 1px solid rgba(0, 0, 0, 0.068);
     border-radius: 10px;
-    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+    box-shadow: 0 5px 16px rgb(34 55 38 / 5%);
     padding-bottom: 5px;
     padding-left: 5px;
 }
@@ -127,9 +127,8 @@ button:active {
 }
 
 .input {
-    border: 1px solid rgba(0, 0, 0, 0.068);
     border-radius: 10px;
-    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+    box-shadow: 0 5px 16px rgb(34 55 38 / 5%);
     padding-bottom: 5px;
     padding-left: 5px;
 }

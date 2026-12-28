@@ -12,7 +12,6 @@ const { tools, loading, error, fetchTools } = useStore();
 const route = useRoute();
 const router = useRouter();
 
-// Het apparaat in de URL (/beheer/edit/:tool) is het apparaat dat wordt bewerkt.
 const selectedId = computed(() => route.params.tool);
 const selected = computed(() => tools.value.find((tool) => String(tool.id) === String(selectedId.value)) ?? null);
 
