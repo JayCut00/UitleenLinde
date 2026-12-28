@@ -25,7 +25,7 @@ async function handleLogout() {
 		<nav class="navbar__inner" aria-label="Hoofdnavigatie">
 			<RouterLink class="navbar__brand" to="/" aria-label="Buurthuis Linde - home">
 				<img class="navbar__logo" src="/leaf.svg" alt="" />
-				<span>Buurthuis Linde</span>
+				<span>Buurthuis de Linde</span>
 			</RouterLink>
 
 			<div class="navbar__links">
