@@ -13,6 +13,9 @@ Route::get('/tools', function () {
 Route::get('/tools/{tool}', function (Tool $tool) {
     return $tool->load('category');
 });
+Route::get('/tools/{tool}/accessories', function (Tool $tool) {
+    return $tool->accessories()->orderBy('name')->get(['id', 'name', 'quantity']);
+});
 Route::post('/tools', [ToolController::class, 'store'])->middleware('auth:sanctum');
 Route::put('/tools/{tool}', [ToolController::class, 'update'])->middleware('auth:sanctum');
 Route::delete('/tools/{tool}', [ToolController::class, 'destroy'])->middleware('auth:sanctum');

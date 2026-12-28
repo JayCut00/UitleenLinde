@@ -1,43 +1,13 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onMounted } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
-import { useMessages } from '../../../composables/messages';
-
-const { showError } = useMessages();
+import { useStore } from '../../../composables/store';
 
 const route = useRoute();
+const { tool, accessories, loading, error, fetchTool } = useStore();
 
-const tool = ref(null);
-const loading = ref(true);
-const error = ref(false);
+onMounted(() => fetchTool(route.params.tool));
 
-async function fetchTool() {
-    try {
-        const response = await fetch(`/api/tools/${route.params.tool}`, {
-            headers: { Accept: 'application/json' },
-        });
-
-        if (response.status === 404) {
-            error.value = true;
-            showError('Dit gereedschap bestaat niet.');
-            return;
-        }
-
-        if (!response.ok) {
-            throw new Error(`Gereedschap ophalen mislukt (status ${response.status})`);
-        }
-
-        tool.value = await response.json();
-    } catch (e) {
-        console.error(e);
-        error.value = true;
-        showError('Het gereedschap kon niet worden geladen. Probeer het later opnieuw.');
-    } finally {
-        loading.value = false;
-    }
-}
-
-onMounted(fetchTool);
 </script>
 
 <template>
@@ -57,14 +27,22 @@ onMounted(fetchTool);
         </div>
         <div class="card">
             <div class="product_details">
+                <p class="category">{{ tool.category.name }}</p>
                 <h1 class="article_name">{{ tool.name }}</h1>
-                <p>Categorie: {{ tool.category.name }}</p>
-                <p>Leentermijn: {{ tool.loan_period_days }} dagen</p>
-                <hr>
-                <article>
-                <p class="title">Beschrijving</p><hr>
-                    <p class="description">{{ tool.description }}</p>
-                </article>
+                <p class="term">Leentermijn: {{ tool.loan_period_days }} dagen</p>
+                <p class="description">{{ tool.description }}</p>
+                <div v-if="accessories.length" class="accessoires">
+                    <p class="accessoires_title">Meegeleverde accessoires</p>
+                    <ul>
+                        <li v-for="accessory in accessories" :key="accessory.id">
+                            <template v-if="accessory.quantity">{{ accessory.quantity }}× </template>{{ accessory.name }}
+                        </li>
+                    </ul>
+                </div>
+                <div v-else class="accessoires">
+                    <p class="accessoires_title">Meegeleverde accessoires</p>
+                    <p class="accessoires_body">Dit product wordt zonder accessoires geleverd.</p>
+                </div>
             </div>
         </div>
         <div class="card" v-if="tool.safety_warning">
@@ -74,9 +52,32 @@ onMounted(fetchTool);
 </template>
 
 <style scoped>
+.accessoires_title {
+    padding-bottom: 5px;
+    font-weight: bold;
+    font-size: 20px;
+}
+.accessoires {
+    padding-top: 20px;
+}
+
+.term {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-radius: 5px;
+    padding: 5px;
+    background: #e8f8e7;
+    font-weight: bold;
+}
+.category {
+    color: #466c43;
+    font-weight: bold;
+    font-size: 16px;
+    padding-bottom: 5px;
+}
 .description {
     margin-top: 20px;
-    padding-left: 10px;
 }
 .title {
     font-weight: bold;
@@ -100,8 +101,6 @@ article {
     color: #466c43;
     padding: 10px;
     overflow-wrap: anywhere;
-    background: #466c433d;
-    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
 
 }
 
@@ -121,9 +120,11 @@ article {
 
 .article_name {
     font-weight: bold;
+    font-size: 28px;
 }
 
 .product_details {
+    position: relative;
     align-self: stretch;
     margin-left: 10px;
 }
