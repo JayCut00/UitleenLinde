@@ -140,12 +140,10 @@ hr {
 
 .catalogus__category {
     padding: 0.2rem 0.6rem;
-    border-radius: 999px;
+    border-radius: 5px;
     background: #edf4e9;
     color: #466c43;
-    font-size: 18px;;
-    font-weight: 600;
-    text-align: center;
+    font-size: 18px;
 }
 
 .catalogus__name {
