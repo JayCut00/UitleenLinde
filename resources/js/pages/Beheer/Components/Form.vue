@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { handleDelete, saveTool } from '../../../composables/submit';
 import { useMessages } from '../../../composables/messages';
+import { useStore } from '../../../composables/store';
 
 const { showError, clear } = useMessages();
 
@@ -34,12 +35,9 @@ watch(hasWarning, (value) => {
     }
 });
 
-const categories = ref([]);
+const { categories, fetchCategories } = useStore();
 
-onMounted(async () => {
-    const response = await fetch('/api/categories', { headers: { Accept: 'application/json' } });
-    categories.value = response.ok ? await response.json() : [];
-});
+onMounted(fetchCategories);
 
 const fileInput = ref(null);
 const file = ref(null);
