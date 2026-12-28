@@ -5,6 +5,12 @@ import { useMessages } from '../../../composables/messages';
 
 const { showError } = useMessages();
 
+const loading = ref(true)
+const error = ref(false)
+
+const tools = ref([])
+const selectedCategory = ref('')
+const searchTerm = ref('')
 
 onMounted(async () => {
     try {
@@ -25,27 +31,31 @@ onMounted(async () => {
         loading.value = false
     }
 })
-const loading = ref(true);
-const error = ref(false)
-
-const tools = ref([])
-const selectedCategory = ref('')
 
 const categories = computed(() => {
     return [...new Set(tools.value.map((tool) => tool.category.name))].sort()
 })
 
-const filteredTools = computed(() => selectedCategory.value
-        ? tools.value.filter((tool) => tool.category.name === selectedCategory.value)
-        : tools.value
-    )
+const filteredTools = computed(() => {
+    const term = searchTerm.value.trim().toLowerCase()
+
+    return tools.value.filter((tool) => {
+        const inCategory = !selectedCategory.value || tool.category.name === selectedCategory.value
+        const matchesSearch = !term
+            || tool.name.toLowerCase().includes(term)
+            || tool.description?.toLowerCase().includes(term)
+
+        return inCategory && matchesSearch
+    })
+})
 
 </script>
 <template>
 <p v-if="loading" class="catalogus__message" role="status">Gereedschap wordt geladen...</p>
 <template v-else-if="!error">
-    <CatNav v-model="selectedCategory" :categories="categories" />
-    <ul class="catalogus">
+    <CatNav v-model="selectedCategory" v-model:search="searchTerm" :categories="categories" />
+    <p v-if="!filteredTools.length" class="catalogus__message" role="status">Geen gereedschap gevonden.</p>
+    <ul v-else class="catalogus">
         <li v-for="tool in filteredTools" :key="tool.id" class="catalogus__item">
             <span class="catalogus__category">{{ tool.category.name }}</span>
             <div class="product_foto"><RouterLink

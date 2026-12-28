@@ -1,27 +1,39 @@
 <script setup>
-
 defineProps({
-    categories: { type: Array, required: true},
+    categories: { type: Array, required: true },
 })
 
-const selected = defineModel({default: ''});
-
+const selected = defineModel({ default: '' });
+const search = defineModel('search', { default: '' });
 </script>
 <template>
+    <header class="catnav">
+        <nav class="navbar" aria-label="catalogusnavigatie">
+            <select v-model="selected" class="navbar__select" aria-label="Categorie">
+                <option value="">Alle categorieën</option>
+                <option v-for="category in categories" :key="category" :value="category">
+                    {{ category }}
+                </option>
+            </select>
 
-<header class="catnav">
-    <nav class="navbar" aria-label="catalogusnavigatie">
-        <select v-model="selected" class="navbar__select" aria-label="Categorie">
-            <option value="">Alle categorieën</option>
-            <option v-for="category in categories" :key="category" :value="category">
-                {{ category }}
-            </option>
-        </select>
-    </nav>
-</header>
-
+            <input
+                v-model="search"
+                class="search_input"
+                type="search"
+                placeholder="Zoeken..."
+                aria-label="Zoeken in de catalogus"
+            />
+        </nav>
+    </header>
 </template>
 <style scoped>
+.search_input {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e9eee7;
+    border-radius: 8px;
+    font: inherit;
+}
+
 .catnav {
     position: sticky;
     top: 77px;
@@ -33,6 +45,7 @@ const selected = defineModel({default: ''});
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.75rem;
     padding: 10px;
     height: 50px;
     background: #fff;
