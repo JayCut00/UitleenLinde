@@ -44,7 +44,7 @@ async function handleLogout() {
 	top: 0;
 	z-index: 100;
 	background: #fff;
-	box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+	box-shadow: 0 5px 16px rgb(34 55 38 / 5%);
 }
 
 .navbar__inner {
