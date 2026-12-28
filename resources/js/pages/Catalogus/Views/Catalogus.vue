@@ -1,36 +1,14 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import CatNav from '../Components/CatNav.vue';
-import { useMessages } from '../../../composables/messages';
+import { useStore } from '../../../composables/store';
 
-const { showError } = useMessages();
+const { tools, loading, error, fetchTools } = useStore()
 
-const loading = ref(true)
-const error = ref(false)
-
-const tools = ref([])
 const selectedCategory = ref('')
 const searchTerm = ref('')
 
-onMounted(async () => {
-    try {
-        const response = await fetch('/api/tools', {
-            headers: { Accept: 'application/json' },
-        })
-
-        if (!response.ok) {
-            throw new Error(`Gereedschap ophalen mislukt (status ${response.status})`)
-        }
-
-        tools.value = await response.json()
-    } catch (e) {
-        console.error(e)
-        error.value = true
-        showError('Het gereedschap kon niet worden geladen. Probeer het later opnieuw.')
-    } finally {
-        loading.value = false
-    }
-})
+onMounted(fetchTools)
 
 const categories = computed(() => {
     return [...new Set(tools.value.map((tool) => tool.category.name))].sort()
@@ -113,6 +91,7 @@ hr {
 }
 
 .catalogus__status {
+    margin-top: auto;
     color: #ffffff;
     font-size: 18px;;
     font-weight: 600;

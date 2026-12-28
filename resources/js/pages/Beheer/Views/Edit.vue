@@ -3,28 +3,14 @@ import { onMounted, ref } from 'vue';
 import ToolForm from '../Components/Form.vue';
 import { useMessages } from '../../../composables/messages';
 import { restoreTool } from '../../../composables/submit';
+import { useStore } from '../../../composables/store';
 
 const { showError, showSuccess, clear } = useMessages();
+const { tools, error, fetchTools } = useStore();
 
-const tools = ref([]);
-const error = ref(false);
 const selected = ref(null);
 
-onMounted(async () => {
-    try {
-        const response = await fetch('/api/tools', { headers: { Accept: 'application/json' } });
-
-        if (!response.ok) {
-            throw new Error(`Gereedschap ophalen mislukt (status ${response.status})`);
-        }
-
-        tools.value = await response.json();
-    } catch (e) {
-        console.error(e);
-        error.value = true;
-        showError('De materialen konden niet worden geladen.');
-    }
-});
+onMounted(fetchTools);
 
 function select(tool) {
     selected.value = tool;

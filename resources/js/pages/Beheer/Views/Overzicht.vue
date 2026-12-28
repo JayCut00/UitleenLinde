@@ -1,10 +1,8 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import { useMessages } from '../../../composables/messages';
+import { onMounted } from 'vue';
+import { useStore } from '../../../composables/store';
 
-const { showError } = useMessages();
-
-const tools = ref([]);
+const { tools, fetchTools } = useStore();
 
 function formatStatus(status) {
     return status
@@ -13,20 +11,7 @@ function formatStatus(status) {
         .join(' ');
 }
 
-onMounted(async () => {
-    try {
-        const response = await fetch('/api/tools', { headers: { Accept: 'application/json' } });
-
-        if (!response.ok) {
-            throw new Error(`Gereedschap ophalen mislukt (status ${response.status})`);
-        }
-
-        tools.value = await response.json();
-    } catch (e) {
-        console.error(e);
-        showError('De materialen konden niet worden geladen.');
-    }
-});
+onMounted(fetchTools);
 </script>
 
 <template>
