@@ -54,7 +54,9 @@ const filteredTools = computed(() => {
 <p v-if="loading" class="catalogus__message" role="status">Gereedschap wordt geladen...</p>
 <template v-else-if="!error">
     <CatNav v-model="selectedCategory" v-model:search="searchTerm" :categories="categories" />
-    <p v-if="!filteredTools.length" class="catalogus__message" role="status">Geen gereedschap gevonden.</p>
+    <p v-if="!filteredTools.length" class="catalogus__message" role="status">
+        Geen gereedschap gevonden<template v-if="searchTerm.trim()"> voor "{{ searchTerm.trim() }}"</template>.
+    </p>
     <ul v-else class="catalogus">
         <li v-for="tool in filteredTools" :key="tool.id" class="catalogus__item">
             <span class="catalogus__category">{{ tool.category.name }}</span>
