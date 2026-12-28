@@ -41,11 +41,9 @@ onMounted(async () => {
             </tr>
         </thead>
         <tbody>
-            <tr v-for="tool in tools" :key="tool.sticker_number">
+            <tr v-for="tool in tools" :key="tool.id">
                 <td>{{ tool.sticker_number }}</td>
-                <td class="link">
-                    <RouterLink :to="{ name: 'overview', params: { tool: tool.id } }">{{ tool.name }}</RouterLink>
-                </td>
+                <td>{{ tool.name }}</td>
                 <td>{{ tool.description }}</td>
                 <td>{{ tool.loan_period_days }}</td>
                 <td>{{ formatStatus(tool.status) }}</td>
