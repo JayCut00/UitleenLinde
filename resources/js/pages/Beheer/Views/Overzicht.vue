@@ -43,7 +43,9 @@ onMounted(async () => {
         <tbody>
             <tr v-for="tool in tools" :key="tool.sticker_number">
                 <td>{{ tool.sticker_number }}</td>
-                <td>{{ tool.name }}</td>
+                <td class="link">
+                    <RouterLink :to="{ name: 'overview', params: { tool: tool.id } }">{{ tool.name }}</RouterLink>
+                </td>
                 <td>{{ tool.description }}</td>
                 <td>{{ tool.loan_period_days }}</td>
                 <td>{{ formatStatus(tool.status) }}</td>
@@ -77,4 +79,15 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
+.link a {
+    color: #466c43;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link a:hover,
+.link a:focus-visible {
+    color: #2b4229;
+    text-decoration: underline;
+}
 </style>
