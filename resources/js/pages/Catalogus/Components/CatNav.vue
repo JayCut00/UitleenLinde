@@ -12,7 +12,7 @@ const selected = defineModel({default: ''});
 <header class="catnav">
     <nav class="navbar" aria-label="catalogusnavigatie">
         <select v-model="selected" class="navbar__select" aria-label="Categorie">
-            <option value="">Alle categorieen</option>
+            <option value="">Alle categorieën</option>
             <option v-for="category in categories" :key="category" :value="category">
                 {{ category }}
             </option>

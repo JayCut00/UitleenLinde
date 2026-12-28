@@ -23,9 +23,9 @@ async function handleLogout() {
 <template>
 	<header class="navbar">
 		<nav class="navbar__inner" aria-label="Hoofdnavigatie">
-			<RouterLink class="navbar__brand" to="/" aria-label="Buurthuis Linde - home">
+			<RouterLink class="navbar__brand" to="/" aria-label="Buurthuis De Linde - home">
 				<img class="navbar__logo" src="/leaf.svg" alt="" />
-				<span>Buurthuis Linde</span>
+				<span>Buurthuis De Linde</span>
 			</RouterLink>
 
 			<div class="navbar__links">
@@ -44,7 +44,7 @@ async function handleLogout() {
 	top: 0;
 	z-index: 100;
 	background: #fff;
-	box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+	box-shadow: 0 5px 16px rgb(34 55 38 / 5%);
 }
 
 .navbar__inner {

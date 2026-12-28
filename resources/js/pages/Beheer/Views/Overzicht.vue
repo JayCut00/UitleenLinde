@@ -41,7 +41,7 @@ onMounted(async () => {
             </tr>
         </thead>
         <tbody>
-            <tr v-for="tool in tools" :key="tool.sticker_number">
+            <tr v-for="tool in tools" :key="tool.id">
                 <td>{{ tool.sticker_number }}</td>
                 <td>{{ tool.name }}</td>
                 <td>{{ tool.description }}</td>
@@ -77,4 +77,15 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
+.link a {
+    color: #466c43;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link a:hover,
+.link a:focus-visible {
+    color: #2b4229;
+    text-decoration: underline;
+}
 </style>
