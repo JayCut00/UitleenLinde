@@ -28,7 +28,11 @@ onMounted(fetchTools);
         <tbody>
             <tr v-for="tool in tools" :key="tool.id">
                 <td>{{ tool.sticker_number }}</td>
-                <td>{{ tool.name }}</td>
+                <td class="link">
+                    <RouterLink :to="{ name: 'beheer.edit', params: { tool: tool.id } }">
+                        {{ tool.name }}
+                    </RouterLink>
+                </td>
                 <td>{{ tool.description }}</td>
                 <td>{{ tool.loan_period_days }}</td>
                 <td>{{ formatStatus(tool.status) }}</td>

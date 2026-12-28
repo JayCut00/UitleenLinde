@@ -24,7 +24,7 @@ const router = createRouter({
             meta: { auth: true },
             children: [
                 { path: 'add', name: 'beheer.add', component: Add },
-                { path: 'edit', name: 'beheer.edit', component: Edit },
+                { path: 'edit/:tool?', name: 'beheer.edit', component: Edit },
                 { path: 'overzicht', name: 'beheer.overzicht', component: Overzicht },
             ],
         },
