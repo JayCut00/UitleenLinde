@@ -1,31 +1,35 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import ToolForm from '../Components/Form.vue';
 import { useMessages } from '../../../composables/messages';
 import { restoreTool } from '../../../composables/submit';
 import { useStore } from '../../../composables/store';
 
-const { showError, showSuccess, clear } = useMessages();
-const { tools, error, fetchTools } = useStore();
+const { showError, showSuccess } = useMessages();
+const { tools, loading, error, fetchTools } = useStore();
 
-const selected = ref(null);
+const route = useRoute();
+const router = useRouter();
+
+const selectedId = computed(() => route.params.tool);
+const selected = computed(() => tools.value.find((tool) => String(tool.id) === String(selectedId.value)) ?? null);
 
 onMounted(fetchTools);
 
-function select(tool) {
-    selected.value = tool;
-    clear();
+function backToList() {
+    return router.push({ name: 'beheer.edit' });
 }
 
 function onSaved(tool) {
     tools.value = tools.value.map((item) => (item.id === tool.id ? tool : item));
-    selected.value = tool;
     showSuccess('De wijzigingen zijn opgeslagen.');
 }
 
-function onDeleted(tool) {
+async function onDeleted(tool) {
     tools.value = tools.value.filter((item) => item.id !== tool.id);
-    selected.value = null;
+    // Eerst navigeren: na een navigatie worden meldingen gewist.
+    await backToList();
     showSuccess(`${tool.name} (${tool.sticker_number}) is verwijderd.`, {
         action: { text: 'Terugzetten', handler: () => undoDelete(tool) },
     });
@@ -44,20 +48,23 @@ async function undoDelete(tool) {
 }
 </script>
 <template>
-    <button type="button" class="back" @click="selected = null">↩ Terug naar de lijst</button>
+    <button v-if="selectedId" type="button" class="back" @click="backToList">↩ Terug naar de lijst</button>
     <div>
-        <template v-if="selected">
-            <p class="title">{{ selected.sticker_number }} – {{ selected.name }} bewerken</p>
-            <ToolForm :key="selected.id" :tool="selected" @saved="onSaved" @deleted="onDeleted" />
+        <template v-if="selectedId">
+            <template v-if="selected">
+                <p class="title">{{ selected.sticker_number }} – {{ selected.name }} bewerken</p>
+                <ToolForm :key="selected.id" :tool="selected" @saved="onSaved" @deleted="onDeleted" />
+            </template>
+            <p v-else-if="!loading && !error">Dit gereedschap bestaat niet.</p>
         </template>
 
         <template v-else>
             <p>Selecteer een apparaat uit de lijst:</p>
             <ul v-if="!error" class="tool-list">
                 <li v-for="tool in tools" :key="tool.id">
-                    <button type="button" class="tool-link" @click="select(tool)">
+                    <RouterLink class="tool-link" :to="{ name: 'beheer.edit', params: { tool: tool.id } }">
                         {{ tool.sticker_number }} – {{ tool.name }}
-                    </button>
+                    </RouterLink>
                 </li>
             </ul>
         </template>
