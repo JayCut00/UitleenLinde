@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useMessages } from './messages';
 import { saveTool } from './submit';
@@ -5,13 +6,8 @@ import { saveTool } from './submit';
 const { showError } = useMessages();
 
 async function get(url) {
-    const response = await fetch(`/api/${url}`, { headers: { Accept: 'application/json' } });
-
-    if (!response.ok) {
-        throw Object.assign(new Error(`${url} ophalen mislukt (status ${response.status})`), { status: response.status });
-    }
-
-    return response.json();
+    const { data } = await axios.get(`/api/${url}`);
+    return data;
 }
 
 // Gedeeld tussen de pagina's, zodat "Terugzetten" ook het overzicht bijwerkt.
@@ -34,7 +30,7 @@ export function useStore() {
         } catch (e) {
             console.error(e);
             error.value = true;
-            showError(e.status === 404
+            showError(e.response?.status === 404
                 ? 'Dit gereedschap bestaat niet.'
                 : 'De gegevens konden niet worden geladen. Probeer het later opnieuw.');
         } finally {

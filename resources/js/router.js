@@ -28,7 +28,7 @@ const router = createRouter({
                 { path: 'add', name: 'beheer.add', component: Add },
                 { path: 'edit/:tool', name: 'beheer.edit', component: Edit },
                 { path: 'overzicht', name: 'beheer.overzicht', component: Overzicht },
-                { path: '/updatepass', name: 'beheer.updatepass', component: UpdatePass },
+                { path: '/wachtwoord', name: 'beheer.wachtwoord', component: UpdatePass },
             ],
         },
         { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },

@@ -61,7 +61,7 @@ async function handleLogout() {
 					<Transition name="fade">
 						<ul v-if="open" class="menu">
 							<li>
-								<RouterLink to="/updatepass" @click="open = false">Wachtwoord veranderen</RouterLink>
+								<RouterLink to="/wachtwoord" @click="open = false">Wachtwoord veranderen</RouterLink>
 							</li>
 							<li>
 								<button type="button" @click="handleLogout">Uitloggen</button>

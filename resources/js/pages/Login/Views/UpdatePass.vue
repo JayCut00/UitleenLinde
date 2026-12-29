@@ -1,8 +1,11 @@
 <script setup>
 import { ref } from 'vue';
-import { resetPass } from '../../../auth';
+import { useRoute, useRouter } from 'vue-router';
+import { loggedIn, resetPass } from '../../../auth';
 import { useMessages } from '../../../composables/messages';
 
+const route = useRoute();
+const router = useRouter();
 const { showError, showSuccess, clear } = useMessages();
 
 const emptyForm = () => ({
@@ -19,6 +22,11 @@ async function submit() {
     const error = await resetPass(form.value);
     loading.value = false;
 
+    if (error && !loggedIn.value) {
+        showError(error, { persist: true });
+        router.push({ name: 'login', query: { redirect: route.fullPath } });
+        return;
+    }
     if (error) {
         showError(error);
         return
@@ -33,12 +41,12 @@ async function submit() {
 <form @submit.prevent="submit">
     <div class="passcontainer">
         <p class="title">Verander je wachtwoord</p>
-        <label class="passlabel">Huidig wachtwoord</label>
-        <input v-model="form.current_password" type="password" placeholder="••••••••••" />
-        <label class="passlabel">Nieuwe wachtwoord</label>
-        <input v-model="form.password" type="password" placeholder="••••••••••" />
-        <label class="passlabel">Herhaal wachtwoord</label>
-        <input v-model="form.password_confirmation" type="password" placeholder="••••••••••" />
+        <label for="Huidig wachtwoord" class="passlabel">Huidig wachtwoord</label>
+        <input id="Huidig wachtwoord" v-model="form.current_password" type="password" placeholder="••••••••••" autocomplete="current_password" />
+        <label for="Nieuw wachtwoord" class="passlabel">Nieuwe wachtwoord</label>
+        <input id="Nieuw wachtwoord" v-model="form.password" type="password" placeholder="••••••••••" autocomplete="new-password"/>
+        <label for="Herhaal wachtwoord" class="passlabel">Herhaal wachtwoord</label>
+        <input id="Herhaal wachtwoord" v-model="form.password_confirmation" type="password" placeholder="••••••••••" autocomplete="new-password"/>
     </div>
 
     <button type="submit" class="submitbtn">opslaan</button>
