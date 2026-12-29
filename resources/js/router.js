@@ -11,7 +11,6 @@ import Edit from './pages/Beheer/Views/Edit.vue';
 import Overzicht from './pages/Beheer/Views/Overzicht.vue';
 import UpdatePass from './pages/Login/Views/UpdatePass.vue';
 
-
 const router = createRouter({
     history: createWebHistory(),
     routes: [

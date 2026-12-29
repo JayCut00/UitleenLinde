@@ -38,13 +38,4 @@ class LoginController extends Controller
 
         return response()->noContent();
     }
-
-    public function store(Request $request)
-    {
-        abort_unless(
-            $request->user()->role === UserRole::Vrijwilliger,
-            403,
-            'Alleen toegankelijk voor vrijwilligers.'
-        );
-    }
 }

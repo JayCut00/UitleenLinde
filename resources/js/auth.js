@@ -1,10 +1,14 @@
 import axios from 'axios';
 import { computed, ref } from 'vue';
 
+const Roles = Object.freeze({
+    Volunteer: 'vrijwilliger',
+});
+
 const user = ref(null);
 
 export const loggedIn = computed(() => user.value !== null);
-export const isVolunteer = computed(() => user.value?.role === 'vrijwilliger');
+export const isVolunteer = computed(() => user.value?.role === Roles.Volunteer);
 
 export async function login(email, password) {
     try {
