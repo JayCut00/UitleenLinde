@@ -45,11 +45,11 @@ const search = defineModel('search', { default: '' });
     display: flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid rgba(0, 0, 0, 0.055);
     gap: 0.75rem;
     padding: 10px;
     height: 50px;
     background: #fff;
-    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
 }
 
 .navbar__select {

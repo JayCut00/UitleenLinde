@@ -46,28 +46,29 @@ function runAction(message) {
     justify-content: space-between;
     gap: 1rem;
     padding: 0.75rem 1rem;
-    border: 1px solid;
-    border-radius: 10px;
     font-weight: 600;
-    box-shadow: 0 5px 16px rgb(34 55 38 / 10%);
+    border-radius: 8px;
 }
 
 .banner__message--error {
-    border-color: #a33a2c;
+    border-color: #e5b8b2;
     background: #fbeeec;
     color: #a33a2c;
+    box-shadow: 0 1px 2px rgba(163, 58, 44, 0.08), 0 6px 16px rgba(163, 58, 44, 0.12);
 }
 
 .banner__message--success {
-    border-color: #466c43;
+    border-color: #b8cfb5;
     background: #edf4e9;
     color: #2b4229;
+    box-shadow: 0 1px 2px rgba(43, 66, 41, 0.08), 0 6px 16px rgba(43, 66, 41, 0.12);
 }
 
 .banner__message--info {
-    border-color: #769b70;
+    border-color: #c5d6c2;
     background: #ffffff;
     color: #223726;
+    box-shadow: 0 1px 2px rgba(34, 55, 38, 0.06), 0 6px 16px rgba(34, 55, 38, 0.08);
 }
 
 .banner__text {
