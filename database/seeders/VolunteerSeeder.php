@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -17,7 +18,7 @@ class VolunteerSeeder extends Seeder
         foreach ($volunteers as $volunteer) {
             User::updateOrCreate(
                 ['email' => $volunteer['email']],
-                ['name' => $volunteer['name'], 'password' => 'password'],
+                ['name' => $volunteer['name'], 'password' => 'password', 'role' => UserRole::Vrijwilliger],
             );
         }
     }

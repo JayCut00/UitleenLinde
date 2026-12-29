@@ -1,14 +1,21 @@
 import axios from 'axios';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
-export const loggedIn = ref(false);
+const Roles = Object.freeze({
+    Volunteer: 'vrijwilliger',
+});
+
+const user = ref(null);
+
+export const loggedIn = computed(() => user.value !== null);
+export const isVolunteer = computed(() => user.value?.role === Roles.Volunteer);
 
 export async function login(email, password) {
     try {
         await axios.get('/sanctum/csrf-cookie');
-        await axios.post('/api/login', { email, password });
+        const { data } = await axios.post('/api/login', { email, password });
 
-        loggedIn.value = true;
+        user.value = data;
         return null;
     } catch (e) {
         if (e.response?.status === 422) {
@@ -33,16 +40,16 @@ export async function logout() {
         }
     }
 
-    loggedIn.value = false;
+    user.value = null;
     return true;
 }
 
 export async function isLoggedIn() {
     try {
-        await axios.get('/api/user');
-        loggedIn.value = true;
+        const { data } = await axios.get('/api/user');
+        user.value = data;
     } catch {
-        loggedIn.value = false;
+        user.value = null;
     }
 
     return loggedIn.value;
@@ -62,7 +69,7 @@ export async function resetPass(form) {
         }
         // 401: niet meer ingelogd. 419: de sessie, en daarmee het CSRF-token, is verlopen.
         if ([401, 419].includes(e.response?.status)) {
-            loggedIn.value = false;
+            user.value = null;
             return 'Je sessie is verlopen. Log opnieuw in om je wachtwoord te wijzigen.';
         }
         console.error(e);

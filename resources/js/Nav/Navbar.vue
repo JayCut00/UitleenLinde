@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { isLoggedIn, loggedIn, logout } from '../auth';
+import { isLoggedIn, isVolunteer, loggedIn, logout } from '../auth';
 import { useMessages } from '../composables/messages';
 
 const router = useRouter();
@@ -38,7 +38,7 @@ async function handleLogout() {
 
 			<div class="navbar__links">
 				<RouterLink class="navbar__link" to="/catalogus">Catalogus</RouterLink>
-                <RouterLink v-if="loggedIn" class="navbar__link" :to="{ name: 'beheer.overzicht' }">Beheer</RouterLink>
+                <RouterLink v-if="isVolunteer" class="navbar__link" :to="{ name: 'beheer.overzicht' }">Beheer</RouterLink>
 				<div
 					v-if="loggedIn"
 					class="dropdown"

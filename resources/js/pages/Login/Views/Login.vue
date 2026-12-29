@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { login } from '../../../auth';
+import { isVolunteer, login } from '../../../auth';
 import { useMessages } from '../../../composables/messages';
 
 const route = useRoute();
@@ -29,7 +29,7 @@ const handleSubmit = async () => {
     const redirect = route.query.redirect;
     const target = typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
         ? redirect
-        : { name: 'beheer.overzicht' };
+        : { name: isVolunteer.value ? 'beheer.overzicht' : 'catalogus' };
 
     router.push(target);
 };
