@@ -14,6 +14,7 @@ const form = ref(emptyForm());
 const loading = ref(false);
 
 async function submit() {
+    clear();
     loading.value = true;
     const error = await resetPass(form.value);
     loading.value = false;
@@ -22,7 +23,6 @@ async function submit() {
         showError(error);
         return
     }
-    clear;
     form.value = emptyForm();
     showSuccess('Het wachtwoord is succesvol gewijzigd');
 }
