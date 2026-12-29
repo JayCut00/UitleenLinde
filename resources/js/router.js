@@ -9,6 +9,8 @@ import Beheer from './pages/Beheer/Views/Beheer.vue';
 import Add from './pages/Beheer/Views/Add.vue';
 import Edit from './pages/Beheer/Views/Edit.vue';
 import Overzicht from './pages/Beheer/Views/Overzicht.vue';
+import UpdatePass from './pages/Login/Views/UpdatePass.vue';
+
 
 const router = createRouter({
     history: createWebHistory(),
@@ -24,13 +26,17 @@ const router = createRouter({
             meta: { auth: true },
             children: [
                 { path: 'add', name: 'beheer.add', component: Add },
-                { path: 'edit/:tool?', name: 'beheer.edit', component: Edit },
+                { path: 'edit/:tool', name: 'beheer.edit', component: Edit },
                 { path: 'overzicht', name: 'beheer.overzicht', component: Overzicht },
+                { path: '/updatepass', name: 'beheer.updatepass', component: UpdatePass },
             ],
         },
         { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },
     ],
 });
+
+
+
 
 router.beforeEach(async (to) => {
     const needsAuth = to.matched.some((record) => record.meta.auth);

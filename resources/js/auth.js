@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { ref } from 'vue';
 
 export const loggedIn = ref(false);
@@ -79,4 +80,21 @@ export async function isLoggedIn() {
     }
 
     return loggedIn.value;
+}
+
+//Password reset
+export async function resetPass(form) {
+    try {
+        await axios.put('/api/updatepass', form);
+        return null;
+    } catch (e) {
+        if (e.response?.status === 422) {
+            return Object.values(e.response.data.errors ?? {}).flat()[0] ?? e.response.data.message;
+        }
+        if (e.response?.status === 429) {
+            return 'Te veel pogingen, probeer het later nog eens.';
+        }
+        console.error(e);
+        return 'Er is iets misgegaan.';
+    }
 }

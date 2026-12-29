@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\ToolController;
 use App\Models\Category;
 use App\Models\Tool;
@@ -27,6 +28,7 @@ Route::get('/categories', function () {
 
 Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth:sanctum');
+Route::put('/updatepass', [PasswordController::class, 'update'])->middleware(['auth', 'throttle:6,1']);
 
 Route::get('/user', function (Request $request) {
     return $request->user();

@@ -14,6 +14,7 @@ async function get(url) {
     return response.json();
 }
 
+//Getters
 export function useStore() {
     const tools = ref([]);
     const tool = ref(null);
@@ -53,7 +54,7 @@ export const statuses = [
     { value: 'in_reparatie', label: 'In reparatie' },
 ];
 
-// Alles wat het formulier voor toevoegen en bewerken van gereedschap nodig heeft.
+// Gereedschap toevoegen
 export function useToolForm(tool) {
     const { categories, fetchCategories } = useStore();
     onMounted(fetchCategories);
@@ -113,3 +114,4 @@ export function useToolForm(tool) {
 
     return { categories, form, hasWarning, file, previewUrl, photoSrc, choosePhoto, save };
 }
+
