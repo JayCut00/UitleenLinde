@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRole;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -36,5 +37,14 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return response()->noContent();
+    }
+
+    public function store(Request $request)
+    {
+        abort_unless(
+            $request->user()->role === UserRole::Vrijwilliger,
+            403,
+            'Alleen toegankelijk voor vrijwilligers.'
+        );
     }
 }

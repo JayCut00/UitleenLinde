@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UserRole;
 use App\Models\Category;
 use App\Models\Tool;
 use App\Models\User;
@@ -23,6 +24,11 @@ class ToolStoreTest extends TestCase
         Storage::fake('product_photos');
     }
 
+    private function volunteer(): User
+    {
+        return User::factory()->create(['role' => UserRole::Vrijwilliger]);
+    }
+
     /** @return array<string, mixed> */
     private function validTool(array $overrides = []): array
     {
@@ -38,7 +44,7 @@ class ToolStoreTest extends TestCase
 
     public function test_a_volunteer_can_add_a_tool_and_gets_the_next_sticker_number(): void
     {
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($this->volunteer())
             ->postJson('/api/tools', $this->validTool(['safety_warning' => 'Draag dichte schoenen']))
             ->assertCreated()
             ->assertJsonPath('sticker_number', 'L-018')
@@ -58,7 +64,7 @@ class ToolStoreTest extends TestCase
     {
         $photo = new UploadedFile(public_path('product_photos/waterpas.jpg'), 'maaier.jpg', 'image/jpeg', null, true);
 
-        $response = $this->actingAs(User::factory()->create())
+        $response = $this->actingAs($this->volunteer())
             ->post('/api/tools', $this->validTool(['photo' => $photo]), ['Accept' => 'application/json'])
             ->assertCreated();
 
@@ -76,7 +82,7 @@ class ToolStoreTest extends TestCase
 
     public function test_invalid_input_is_refused(): void
     {
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($this->volunteer())
             ->postJson('/api/tools', $this->validTool([
                 'category_id' => 999,
                 'name' => '',
@@ -91,7 +97,7 @@ class ToolStoreTest extends TestCase
 
     public function test_texts_longer_than_the_maximum_are_refused(): void
     {
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($this->volunteer())
             ->postJson('/api/tools', $this->validTool([
                 'name' => str_repeat('a', Tool::MAX_NAME_LENGTH + 1),
                 'description' => str_repeat('a', Tool::MAX_DESCRIPTION_LENGTH + 1),
@@ -104,7 +110,7 @@ class ToolStoreTest extends TestCase
 
     public function test_the_loan_period_is_at_most_30_days(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs($this->volunteer());
 
         $this->postJson('/api/tools', $this->validTool(['loan_period_days' => 30]))
             ->assertCreated()
@@ -117,7 +123,7 @@ class ToolStoreTest extends TestCase
 
     public function test_texts_of_exactly_the_maximum_are_accepted(): void
     {
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($this->volunteer())
             ->postJson('/api/tools', $this->validTool([
                 'name' => str_repeat('a', Tool::MAX_NAME_LENGTH),
                 'description' => str_repeat('a', Tool::MAX_DESCRIPTION_LENGTH),
@@ -130,7 +136,7 @@ class ToolStoreTest extends TestCase
     {
         $tool = Tool::firstWhere('sticker_number', 'L-004');
 
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($this->volunteer())
             ->postJson("/api/tools/{$tool->id}", $this->validTool([
                 '_method' => 'PUT',
                 'name' => 'Tegelzaag groot',
@@ -150,7 +156,7 @@ class ToolStoreTest extends TestCase
 
     public function test_a_replaced_uploaded_photo_is_deleted(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs($this->volunteer());
         $disk = Storage::disk('product_photos');
 
         $old = $this->post('/api/tools', $this->validTool(['photo' => $this->photo()]), ['Accept' => 'application/json'])
@@ -169,7 +175,7 @@ class ToolStoreTest extends TestCase
 
     public function test_an_uploaded_photo_stays_when_no_new_photo_is_chosen(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs($this->volunteer());
 
         $tool = $this->post('/api/tools', $this->validTool(['photo' => $this->photo()]), ['Accept' => 'application/json'])
             ->json();
@@ -186,7 +192,7 @@ class ToolStoreTest extends TestCase
         $tool = Tool::firstWhere('sticker_number', 'L-001');
         $seederPhoto = public_path($tool->photo_path);
 
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($this->volunteer())
             ->post("/api/tools/{$tool->id}", $this->validTool(['_method' => 'PUT', 'photo' => $this->photo()]), ['Accept' => 'application/json'])
             ->assertOk();
 
@@ -202,7 +208,7 @@ class ToolStoreTest extends TestCase
     public function test_a_deleted_tool_can_be_restored(): void
     {
         $tool = Tool::firstWhere('sticker_number', 'L-004');
-        $this->actingAs(User::factory()->create());
+        $this->actingAs($this->volunteer());
 
         $this->deleteJson("/api/tools/{$tool->id}")->assertOk();
         $this->assertSoftDeleted($tool);
@@ -219,7 +225,7 @@ class ToolStoreTest extends TestCase
 
     public function test_a_deleted_sticker_number_is_not_given_out_again(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs($this->volunteer());
 
         $this->deleteJson('/api/tools/'.Tool::firstWhere('sticker_number', 'L-017')->id)->assertOk();
 
@@ -247,9 +253,28 @@ class ToolStoreTest extends TestCase
         $this->assertSame('Tegelzaag', $tool->fresh()->name);
     }
 
+    public function test_a_member_cannot_manage_tools(): void
+    {
+        $tool = Tool::firstWhere('sticker_number', 'L-004');
+        $deleted = Tool::firstWhere('sticker_number', 'L-005');
+        $deleted->delete();
+
+        $this->actingAs(User::factory()->create(['role' => UserRole::Lid]));
+
+        $this->postJson('/api/tools', $this->validTool())->assertForbidden();
+        $this->putJson("/api/tools/{$tool->id}", $this->validTool())->assertForbidden();
+        $this->deleteJson("/api/tools/{$tool->id}")->assertForbidden();
+        $this->postJson("/api/tools/{$deleted->id}/restore")->assertForbidden();
+
+        $this->assertSame(17, Tool::withTrashed()->count());
+        $this->assertSame('Tegelzaag', $tool->fresh()->name);
+        $this->assertNotSoftDeleted($tool);
+        $this->assertSoftDeleted($deleted);
+    }
+
     public function test_categories_are_listed_for_the_form(): void
     {
-        $this->getJson('/api/categories')
+        $this->actingAs($this->volunteer())->getJson('/api/categories')
             ->assertOk()
             ->assertJsonCount(5)
             ->assertJsonPath('0.name', 'Boren en zagen');
