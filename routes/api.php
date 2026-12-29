@@ -17,10 +17,10 @@ Route::get('/tools/{tool}', function (Tool $tool) {
 Route::get('/tools/{tool}/accessories', function (Tool $tool) {
     return $tool->accessories()->orderBy('name')->get(['id', 'name', 'quantity']);
 });
-Route::post('/tools', [ToolController::class, 'store'])->middleware('auth:sanctum');
-Route::put('/tools/{tool}', [ToolController::class, 'update'])->middleware('auth:sanctum');
-Route::delete('/tools/{tool}', [ToolController::class, 'destroy'])->middleware('auth:sanctum');
-Route::post('/tools/{tool}/restore', [ToolController::class, 'restore'])->middleware('auth:sanctum')->withTrashed();
+Route::post('/tools', [ToolController::class, 'store'])->middleware('auth');
+Route::put('/tools/{tool}', [ToolController::class, 'update'])->middleware('auth');
+Route::delete('/tools/{tool}', [ToolController::class, 'destroy'])->middleware('auth');
+Route::post('/tools/{tool}/restore', [ToolController::class, 'restore'])->middleware('auth')->withTrashed();
 
 Route::get('/categories', function () {
     return Category::orderBy('name')->get(['id', 'name']);

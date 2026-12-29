@@ -41,12 +41,12 @@ async function submit() {
 <form @submit.prevent="submit">
     <div class="passcontainer">
         <p class="title">Verander je wachtwoord</p>
-        <label for="Huidig wachtwoord" class="passlabel">Huidig wachtwoord</label>
-        <input id="Huidig wachtwoord" v-model="form.current_password" type="password" placeholder="••••••••••" autocomplete="current_password" />
-        <label for="Nieuw wachtwoord" class="passlabel">Nieuwe wachtwoord</label>
-        <input id="Nieuw wachtwoord" v-model="form.password" type="password" placeholder="••••••••••" autocomplete="new-password"/>
-        <label for="Herhaal wachtwoord" class="passlabel">Herhaal wachtwoord</label>
-        <input id="Herhaal wachtwoord" v-model="form.password_confirmation" type="password" placeholder="••••••••••" autocomplete="new-password"/>
+        <label for="current_password" class="passlabel">Huidig wachtwoord</label>
+        <input id="current_password" v-model="form.current_password" type="password" placeholder="••••••••••" autocomplete="current-password" />
+        <label for="new_password" class="passlabel">Nieuwe wachtwoord</label>
+        <input id="new_password" v-model="form.password" type="password" placeholder="••••••••••" autocomplete="new-password"/>
+        <label for="confirm_password" class="passlabel">Herhaal wachtwoord</label>
+        <input id="confirm_password" v-model="form.password_confirmation" type="password" placeholder="••••••••••" autocomplete="new-password"/>
     </div>
 
     <button type="submit" class="submitbtn">opslaan</button>
