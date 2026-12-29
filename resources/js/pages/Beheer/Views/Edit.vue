@@ -18,7 +18,7 @@ const selected = computed(() => tools.value.find((tool) => String(tool.id) === S
 onMounted(fetchTools);
 
 function backToList() {
-    return router.push({ name: 'beheer.edit' });
+    return router.push({ name: 'beheer.overzicht' });
 }
 
 function onSaved(tool) {
@@ -56,17 +56,6 @@ async function undoDelete(tool) {
                 <ToolForm :key="selected.id" :tool="selected" @saved="onSaved" @deleted="onDeleted" />
             </template>
             <p v-else-if="!loading && !error">Dit gereedschap bestaat niet.</p>
-        </template>
-
-        <template v-else>
-            <p>Selecteer een apparaat uit de lijst:</p>
-            <ul v-if="!error" class="tool-list">
-                <li v-for="tool in tools" :key="tool.id">
-                    <RouterLink class="tool-link" :to="{ name: 'beheer.edit', params: { tool: tool.id } }">
-                        {{ tool.sticker_number }} – {{ tool.name }}
-                    </RouterLink>
-                </li>
-            </ul>
         </template>
     </div>
 </template>

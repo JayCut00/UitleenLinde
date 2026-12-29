@@ -1,4 +1,4 @@
-import { readCookie } from '../auth';
+import axios from 'axios';
 
 /*
  * @param {FormData} data  de velden van het formulier, eventueel met een foto
@@ -10,22 +10,12 @@ export async function saveTool(data, id = null) {
     }
 
     try {
-        const response = await fetch(id ? `/api/tools/${id}` : '/api/tools', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': readCookie('XSRF-TOKEN') },
-            body: data,
-        });
-
-        if (response.status === 422) {
-            return { errors: Object.values((await response.json()).errors).flat() };
-        }
-        if (!response.ok) {
-            throw new Error(`Opslaan mislukt (status ${response.status})`);
-        }
-
-        return { tool: await response.json() };
+        const response = await axios.post(id ? `/api/tools/${id}` : '/api/tools', data);
+        return { tool: response.data };
     } catch (e) {
+        if (e.response?.status === 422 && e.response.data.errors) {
+            return { errors: Object.values(e.response.data.errors).flat() };
+        }
         console.error(e);
         return { errors: ['Het apparaat kon niet worden opgeslagen. Probeer het later opnieuw.'] };
     }
@@ -33,13 +23,8 @@ export async function saveTool(data, id = null) {
 
 export async function restoreTool(id) {
     try {
-        const response = await fetch(`/api/tools/${id}/restore`, {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': readCookie('XSRF-TOKEN') },
-        });
-
-        return response.ok ? await response.json() : null;
+        const { data } = await axios.post(`/api/tools/${id}/restore`);
+        return data;
     } catch (e) {
         console.error(e);
         return null;
@@ -52,13 +37,8 @@ export const handleDelete = async (tool) => {
     }
 
     try {
-        const response = await fetch(`/api/tools/${tool.id}`, {
-            method: 'DELETE',
-            credentials: 'same-origin',
-            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': readCookie('XSRF-TOKEN') },
-        });
-
-        return response.ok;
+        await axios.delete(`/api/tools/${tool.id}`);
+        return true;
     } catch (e) {
         console.error(e);
         return false;

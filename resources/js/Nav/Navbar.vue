@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { isLoggedIn, loggedIn, logout } from '../auth';
 import { useMessages } from '../composables/messages';
@@ -9,8 +9,16 @@ const router = useRouter();
 onMounted(isLoggedIn);
 
 const { showError, showSuccess } = useMessages();
+const open = ref(false);
+
+function closeOnFocusLeave(event) {
+	if (!event.currentTarget.contains(event.relatedTarget)) {
+		open.value = false;
+	}
+}
 
 async function handleLogout() {
+	open.value = false;
 	if (await logout()) {
 		showSuccess('Je bent uitgelogd.', { persist: true });
 		router.push({ name: 'catalogus' });
@@ -30,8 +38,37 @@ async function handleLogout() {
 
 			<div class="navbar__links">
 				<RouterLink class="navbar__link" to="/catalogus">Catalogus</RouterLink>
-				<button v-if="loggedIn" type="button" class="navbar__link" @click="handleLogout">Uitloggen</button>
                 <RouterLink v-if="loggedIn" class="navbar__link" :to="{ name: 'beheer.overzicht' }">Beheer</RouterLink>
+				<div
+					v-if="loggedIn"
+					class="dropdown"
+					@mouseenter="open = true"
+					@mouseleave="open = false"
+					@focusin="open = true"
+					@focusout="closeOnFocusLeave"
+					@keydown.esc="open = false"
+				>
+					<button
+						type="button"
+						class="dropdown__toggle"
+						aria-label="Accountmenu"
+						aria-haspopup="true"
+						:aria-expanded="open"
+						@click="open = !open"
+					>
+						<img class="user" src="/usericon.svg" alt="" />
+					</button>
+					<Transition name="fade">
+						<ul v-if="open" class="menu">
+							<li>
+								<RouterLink to="/wachtwoord" @click="open = false">Wachtwoord veranderen</RouterLink>
+							</li>
+							<li>
+								<button type="button" @click="handleLogout">Uitloggen</button>
+							</li>
+						</ul>
+					</Transition>
+				</div>
 			</div>
 		</nav>
 		<div class="navbar__divider" aria-hidden="true"></div>
@@ -39,6 +76,66 @@ async function handleLogout() {
 </template>
 
 <style scoped>
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown__toggle {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 200px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.menu a,
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: #333;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.menu a:hover,
+.menu a:focus-visible,
+.menu button:hover,
+.menu button:focus-visible {
+  background: #f2f2f2;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
 .navbar {
 	position: sticky;
 	top: 0;
@@ -82,8 +179,6 @@ async function handleLogout() {
 .navbar__link {
 	cursor: pointer;
 	padding: 0.65rem 1.15rem;
-	border-radius: 999px;
-	background: #edf4e9;
 	color: #466c43;
 	font-weight: 600;
 	text-decoration: none;
@@ -92,8 +187,14 @@ async function handleLogout() {
 
 .navbar__link:hover,
 .navbar__link:focus-visible {
-	background: #769b70;
-	color: #fff;
+	color: #466c43;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+}
+
+.user {
+	width: 24px;
+	height: 24px;
 }
 
 .navbar__divider {

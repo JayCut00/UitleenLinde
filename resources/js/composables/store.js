@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useMessages } from './messages';
 import { saveTool } from './submit';
@@ -5,17 +6,15 @@ import { saveTool } from './submit';
 const { showError } = useMessages();
 
 async function get(url) {
-    const response = await fetch(`/api/${url}`, { headers: { Accept: 'application/json' } });
-
-    if (!response.ok) {
-        throw Object.assign(new Error(`${url} ophalen mislukt (status ${response.status})`), { status: response.status });
-    }
-
-    return response.json();
+    const { data } = await axios.get(`/api/${url}`);
+    return data;
 }
 
+// Gedeeld tussen de pagina's, zodat "Terugzetten" ook het overzicht bijwerkt.
+const tools = ref([]);
+
+//Getters
 export function useStore() {
-    const tools = ref([]);
     const tool = ref(null);
     const accessories = ref([]);
     const categories = ref([]);
@@ -31,7 +30,7 @@ export function useStore() {
         } catch (e) {
             console.error(e);
             error.value = true;
-            showError(e.status === 404
+            showError(e.response?.status === 404
                 ? 'Dit gereedschap bestaat niet.'
                 : 'De gegevens konden niet worden geladen. Probeer het later opnieuw.');
         } finally {
@@ -53,7 +52,7 @@ export const statuses = [
     { value: 'in_reparatie', label: 'In reparatie' },
 ];
 
-// Alles wat het formulier voor toevoegen en bewerken van gereedschap nodig heeft.
+// Gereedschap toevoegen
 export function useToolForm(tool) {
     const { categories, fetchCategories } = useStore();
     onMounted(fetchCategories);
@@ -113,3 +112,4 @@ export function useToolForm(tool) {
 
     return { categories, form, hasWarning, file, previewUrl, photoSrc, choosePhoto, save };
 }
+
