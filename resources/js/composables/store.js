@@ -14,9 +14,11 @@ async function get(url) {
     return response.json();
 }
 
+// Gedeeld tussen de pagina's, zodat "Terugzetten" ook het overzicht bijwerkt.
+const tools = ref([]);
+
 //Getters
 export function useStore() {
-    const tools = ref([]);
     const tool = ref(null);
     const accessories = ref([]);
     const categories = ref([]);

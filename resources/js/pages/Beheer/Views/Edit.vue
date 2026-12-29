@@ -18,7 +18,7 @@ const selected = computed(() => tools.value.find((tool) => String(tool.id) === S
 onMounted(fetchTools);
 
 function backToList() {
-    return router.push({ name: 'beheer.edit' });
+    return router.push({ name: 'beheer.overzicht' });
 }
 
 function onSaved(tool) {
